@@ -13,6 +13,8 @@
     "start": "node ./dist/server/entry.mjs",
     "check": "astro check",
     "test": "vitest run",
+    "site:dev": "astro dev --root site",
+    "site:build": "astro build --root site",
     "seed": "node scripts/seed.mjs"
   },
   "dependencies": {

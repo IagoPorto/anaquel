@@ -1,0 +1,37 @@
+---
+import type { Design } from "../lib/design";
+
+/** The 3D book itself. Its parent sets the variables from `designVars`. */
+interface Props {
+  design: Design;
+  author: string;
+  surname: string;
+}
+
+const { design: d, author, surname } = Astro.props;
+---
+
+<span class:list={["volume", `face-${d.face}`, { caps: d.caps }]} aria-hidden="true">
+  <span class:list={["spine", `spine-${d.spine}`, { upward: d.upward }]}>
+    <span class="spine-title"><span>{d.title}</span></span>
+    <span class="spine-author">{surname}</span>
+  </span>
+  <span class:list={["cover", `cover-${d.cover}`]}>
+    <svg viewBox={`0 0 ${d.art.width} ${d.art.height}`} preserveAspectRatio="xMidYMid slice">
+      {
+        d.art.shapes.map((s) =>
+          s.stroke ? (
+            <path d={s.d} fill="none" stroke={`var(--${s.tone})`} stroke-width={s.stroke} />
+          ) : (
+            <path d={s.d} fill={`var(--${s.tone})`} />
+          ),
+        )
+      }
+    </svg>
+    <span class="cover-text">
+      <span class="cover-title">{d.title}</span>
+      {d.subtitle && <span class="cover-subtitle">{d.subtitle}</span>}
+      <span class="cover-author">{author}</span>
+    </span>
+  </span>
+</span>

@@ -15,7 +15,7 @@ WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./
-COPY --from=build /app/scripts/seed.mjs ./scripts/seed.mjs
+COPY --from=build /app/scripts/seed.mjs /app/scripts/classics.mjs ./scripts/
 # /data is open so the container also works when PUID is not 1000.
 RUN mkdir -p /books /data && chown node:node /books && chmod 1777 /data
 # calibre renders PDFs with Chromium, whose sandbox cannot run inside a container.

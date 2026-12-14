@@ -80,9 +80,21 @@ npm run dev     # http://localhost:4321
 | `src/lib/design.ts` | Invents the bindings: palettes, typefaces and cover art |
 | `src/lib/epub.ts`, `library.ts` | Read epubs and keep the index |
 | `src/lib/convert.ts`, `kindle.ts` | calibre and email |
-| `src/components/Book.astro`, `src/styles/global.css` | The bookcase and the 3D books |
+| `src/components/Volume.astro`, `src/styles/global.css` | The 3D books and the bookcase |
+| `site/` | The landing page |
 
 Pushing a `vX.Y.Z` tag publishes the image to `ghcr.io/iagoporto/anaquel` for amd64 and arm64.
+
+### Landing page
+
+`site/` holds the public website, in English and Spanish. It is fully static and reuses the app's own book components, so the bookcase on it is the real one.
+
+```bash
+npm run site:dev                                  # http://localhost:4321
+SITE_URL=https://your-domain npm run site:build   # writes site/dist
+```
+
+`SITE_URL` goes into the canonical links and social previews. Any static host can serve `site/dist`.
 
 ## Ideas
 
