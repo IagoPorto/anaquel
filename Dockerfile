@@ -1,0 +1,29 @@
+FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+# Every dependency is plain JavaScript, so node_modules works on any platform.
+RUN npm run build && npm prune --omit=dev
+
+FROM node:24-trixie-slim
+# calibre's ebook-convert does the format conversions. It is most of the image's size.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends calibre-bin calibre fonts-liberation \
+  && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/package.json ./
+COPY --from=build /app/scripts/seed.mjs ./scripts/seed.mjs
+# /data is open so the container also works when PUID is not 1000.
+RUN mkdir -p /books /data && chown node:node /books && chmod 1777 /data
+# calibre renders PDFs with Chromium, whose sandbox cannot run inside a container.
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321 LIBRARY_DIR=/books DATA_DIR=/data \
+  QTWEBENGINE_DISABLE_SANDBOX=1 QT_QPA_PLATFORM=offscreen CALIBRE_CONFIG_DIRECTORY=/tmp/calibre
+USER node
+EXPOSE 4321
+VOLUME ["/books", "/data"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:4321/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+CMD ["node", "dist/server/entry.mjs"]

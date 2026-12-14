@@ -1,0 +1,27 @@
+services:
+  anaquel:
+    image: ghcr.io/iagoporto/anaquel:latest
+    build: .
+    container_name: anaquel
+    restart: unless-stopped
+    ports:
+      - "4321:4321"
+    # Must be able to write to ./library, or uploads will fail.
+    user: "${PUID:-1000}:${PGID:-1000}"
+    volumes:
+      - ${LIBRARY_PATH:-./library}:/books
+      - data:/data
+    environment:
+      ANAQUEL_USER: ${ANAQUEL_USER:-}
+      ANAQUEL_PASSWORD: ${ANAQUEL_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      KINDLE_EMAILS: ${KINDLE_EMAILS:-}
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

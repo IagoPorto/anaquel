@@ -1,0 +1,27 @@
+---
+import "@fontsource-variable/alegreya";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/jost";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/young-serif";
+import "../styles/global.css";
+
+interface Props {
+  lang: string;
+}
+---
+
+<!doctype html>
+<html lang={Astro.props.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#24463c" />
+    <meta name="robots" content="noindex" />
+    <title>Anaquel</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<div align="center">
+
+# Anaquel
+
+**Your epubs, on a real bookcase.**
+
+A self-hosted library where every book has a spine. Hover over one and it slides off the shelf and turns to show its cover.
+
+[![CI](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml/badge.svg)](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+![A green bookcase full of classics, with Don Quijote pulled out to show its cover](docs/bookcase.jpg)
+
+</div>
+
+*Anaquel* is Spanish for a single shelf in a bookcase.
+
+## What it does
+
+- **Invents a binding for every book.** Colours, typeface, spine and cover art come from the title and author, so a book looks the same every time and on every server.
+- **Follows how real books look.** Thickness comes from the book's length. English spines read top to bottom; Spanish, French and Italian ones read bottom to top.
+- **Downloads** the epub, or converts it to AZW3, MOBI, PDF, DOCX or TXT.
+- **Sends to Kindle** by email, to as many Kindles as you set up.
+- **Takes new books** by drag and drop, or straight from the folder.
+- **Searches and sorts** by author, title, date added or colour.
+- **Speaks** Spanish and English, following your browser.
+
+There is no database: the folder of epubs is the library. Anaquel never changes, renames or deletes your files.
+
+## Run it
+
+You need Docker. The first build takes a few minutes, because the image includes [calibre](https://calibre-ebook.com) for the conversions.
+
+```bash
+git clone https://github.com/IagoPorto/anaquel.git
+cd anaquel
+cp .env.example .env    # set LIBRARY_PATH to your epubs
+mkdir -p library
+docker compose up -d --build
+```
+
+Open `http://your-server:4321`.
+
+### Settings
+
+All of them are optional and live in `.env`.
+
+| Variable | What it is |
+|---|---|
+| `LIBRARY_PATH` | Folder with your epubs on the host. Subfolders are included. |
+| `PUID`, `PGID` | User that owns that folder (`id -u`, `id -g`). Uploads need write access. |
+| `ANAQUEL_USER`, `ANAQUEL_PASSWORD` | Asks for this user and password. Without them, anyone who can reach the server can use the library. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Mail account used to send to Kindle. |
+| `KINDLE_EMAILS` | One or more Kindles: `Ana:ana_123@kindle.com,Leo:leo_456@kindle.com` |
+
+Anaquel is made for a home network or a VPN such as Tailscale. To put it on the internet, set a password and use an HTTPS reverse proxy.
+
+### Send to Kindle
+
+1. In Amazon, go to **Content & Devices → Preferences → Personal Document Settings**.
+2. Copy your Kindle's address into `KINDLE_EMAILS`.
+3. Add your `SMTP_FROM` address to the approved senders on that same page. Amazon silently drops anything else.
+
+With Gmail, use `smtp.gmail.com`, port `587` and an [app password](https://myaccount.google.com/apppasswords). Amazon accepts up to 50 MB per email.
+
+## Develop
+
+Needs Node 24.
+
+```bash
+npm install
+npm run seed    # 40 placeholder classics in ./library
+npm run dev     # http://localhost:4321
+```
+
+`npm run check`, `npm test` and `npm run build` must pass. Conversions show up if `ebook-convert` (calibre) is in your `PATH`.
+
+| Path | What's there |
+|---|---|
+| `src/lib/design.ts` | Invents the bindings: palettes, typefaces and cover art |
+| `src/lib/epub.ts`, `library.ts` | Read epubs and keep the index |
+| `src/lib/convert.ts`, `kindle.ts` | calibre and email |
+| `src/components/Book.astro`, `src/styles/global.css` | The bookcase and the 3D books |
+
+Pushing a `vX.Y.Z` tag publishes the image to `ghcr.io/iagoporto/anaquel` for amd64 and arm64.
+
+## Ideas
+
+- [ ] OPDS feed, to browse the library from e-readers
+- [ ] Shelves by collection or series
+- [ ] Choose a book's binding by hand
+- [ ] Other bookcases: pine, white, night
+
+## License
+
+[MIT](LICENSE). Only add books you have the right to keep.

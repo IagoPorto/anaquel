@@ -1,0 +1,156 @@
+import { createHash, randomUUID } from "node:crypto";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { config } from "./config";
+import { readEpub, type EpubMeta } from "./epub";
+import { safeFileName } from "./text";
+
+export interface Book extends EpubMeta {
+  /** Stable while the file keeps its path. */
+  id: string;
+  /** Path relative to the library folder. */
+  file: string;
+  size: number;
+  addedAt: number;
+}
+
+interface Entry {
+  mtime: number;
+  size: number;
+  /** null when the file could not be read as an epub, so we don't retry until it changes. */
+  book: Book | null;
+}
+
+const INDEX_VERSION = 1;
+const indexFile = path.join(config.dataDir, "index.json");
+
+let index: Map<string, Entry> | null = null;
+let running: Promise<Book[]> | null = null;
+
+const idFor = (file: string) => createHash("sha256").update(file).digest("hex").slice(0, 12);
+
+async function loadIndex(): Promise<Map<string, Entry>> {
+  try {
+    const raw = JSON.parse(await fs.readFile(indexFile, "utf8"));
+    if (raw.version === INDEX_VERSION) return new Map(raw.entries);
+  } catch {
+    // Missing or unreadable index: rebuild it from the files.
+  }
+  return new Map();
+}
+
+async function saveIndex(entries: Map<string, Entry>) {
+  await fs.mkdir(config.dataDir, { recursive: true });
+  const tmp = `${indexFile}.tmp`;
+  await fs.writeFile(tmp, JSON.stringify({ version: INDEX_VERSION, entries: [...entries] }));
+  await fs.rename(tmp, indexFile);
+}
+
+async function scan(): Promise<Book[]> {
+  index ??= await loadIndex();
+  await fs.mkdir(config.libraryDir, { recursive: true });
+  const found = await fs.readdir(config.libraryDir, { recursive: true });
+  const files = found.filter(
+    (f) => /\.epub$/i.test(f) && !f.split(path.sep).some((part) => part.startsWith(".")),
+  );
+
+  const next = new Map<string, Entry>();
+  let changed = files.length !== index.size;
+
+  for (const file of files) {
+    const full = path.join(config.libraryDir, file);
+    const stat = await fs.stat(full).catch(() => null);
+    if (!stat?.isFile()) continue;
+
+    const known = index.get(file);
+    if (known && known.mtime === stat.mtimeMs && known.size === stat.size) {
+      next.set(file, known);
+      continue;
+    }
+
+    changed = true;
+    let book: Book | null = null;
+    if (stat.size <= config.maxEpubBytes) {
+      try {
+        const meta = readEpub(await fs.readFile(full));
+        book = {
+          ...meta,
+          title: meta.title || path.basename(file).replace(/\.epub$/i, ""),
+          id: idFor(file),
+          file,
+          size: stat.size,
+          addedAt: stat.mtimeMs,
+        };
+      } catch (error) {
+        console.warn(`Skipping unreadable epub "${file}":`, (error as Error).message);
+      }
+    }
+    next.set(file, { mtime: stat.mtimeMs, size: stat.size, book });
+  }
+
+  index = next;
+  if (changed) {
+    await saveIndex(next).catch((e) => console.warn("Could not save the index:", e.message));
+  }
+  return [...next.values()].flatMap((e) => (e.book ? [e.book] : []));
+}
+
+/** Lists the library. Only new or changed files are opened; concurrent calls share one scan. */
+export function listBooks(): Promise<Book[]> {
+  running ??= scan().finally(() => {
+    running = null;
+  });
+  return running;
+}
+
+export async function getBook(id: string): Promise<Book | null> {
+  return (await listBooks()).find((b) => b.id === id) ?? null;
+}
+
+export const bookPath = (book: Book) => path.join(config.libraryDir, book.file);
+
+export class UploadError extends Error {
+  constructor(public code: "too-large" | "not-epub") {
+    super(code);
+  }
+}
+
+/** Streams an upload to disk, checks that it is an epub and files it under its own title. */
+export async function addBook(body: ReadableStream<Uint8Array>): Promise<string> {
+  await fs.mkdir(config.libraryDir, { recursive: true });
+  const tmp = path.join(config.libraryDir, `.upload-${randomUUID()}`);
+  try {
+    const handle = await fs.open(tmp, "wx");
+    try {
+      let bytes = 0;
+      for await (const chunk of body as unknown as AsyncIterable<Uint8Array>) {
+        bytes += chunk.byteLength;
+        if (bytes > config.maxEpubBytes) throw new UploadError("too-large");
+        await handle.writeFile(chunk);
+      }
+    } finally {
+      await handle.close();
+    }
+
+    let meta: EpubMeta;
+    try {
+      meta = readEpub(await fs.readFile(tmp));
+    } catch {
+      throw new UploadError("not-epub");
+    }
+
+    const base = safeFileName([meta.title || "Untitled", meta.authors[0]].filter(Boolean).join(" - "));
+    for (let n = 1; ; n++) {
+      const name = n === 1 ? `${base}.epub` : `${base} (${n}).epub`;
+      try {
+        // link() fails if the name is taken, so an upload can never overwrite a book.
+        await fs.link(tmp, path.join(config.libraryDir, name));
+        return name;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      }
+    }
+  } finally {
+    await fs.rm(tmp, { force: true });
+  }
+}

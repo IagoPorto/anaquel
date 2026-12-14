@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Books and generated data never go in the repo
+/library/
+/data/
+*.epub
+*.mobi
+*.azw3

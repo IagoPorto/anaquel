@@ -1,0 +1,74 @@
+---
+import type { Book } from "../lib/library";
+import { designBook } from "../lib/design";
+import type { Strings } from "../lib/i18n";
+
+interface Props {
+  book: Book;
+  t: Strings;
+}
+
+const { book, t } = Astro.props;
+const d = designBook(book);
+const fileSize = (bytes: number) => {
+  const mb = bytes / 1024 / 1024;
+  return mb < 1
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${mb.toLocaleString(t.lang, { maximumFractionDigits: 1 })} MB`;
+};
+const author = book.authors.join(", ");
+const data = {
+  id: book.id,
+  title: book.title,
+  author,
+  surname: book.surname,
+  description: book.description,
+  facts: [
+    book.year && String(book.year),
+    book.publisher,
+    t.pages.replace("{n}", String(book.pages)),
+    fileSize(book.size),
+  ].filter(Boolean),
+  color: d.paletteIndex,
+  added: book.addedAt,
+};
+const vars = {
+  "--w": d.width,
+  "--h": d.height,
+  "--cloth": d.palette.cloth,
+  "--ink": d.palette.ink,
+  "--accent": d.palette.accent,
+  "--spine-size": d.spineSize,
+  "--author-size": d.authorSize,
+  "--cover-size": d.coverSize,
+};
+---
+
+<li class="slot" style={vars} data-book={JSON.stringify(data)}>
+  <button class="book" type="button" aria-haspopup="dialog" aria-label={author ? `${book.title}, ${author}` : book.title}>
+    <span class:list={["volume", `face-${d.face}`, { caps: d.caps }]} aria-hidden="true">
+      <span class:list={["spine", `spine-${d.spine}`, { upward: d.upward }]}>
+        <span class="spine-title"><span>{d.title}</span></span>
+        <span class="spine-author">{book.surname}</span>
+      </span>
+      <span class:list={["cover", `cover-${d.cover}`]}>
+        <svg viewBox={`0 0 ${d.art.width} ${d.art.height}`} preserveAspectRatio="xMidYMid slice">
+          {
+            d.art.shapes.map((s) =>
+              s.stroke ? (
+                <path d={s.d} fill="none" stroke={`var(--${s.tone})`} stroke-width={s.stroke} />
+              ) : (
+                <path d={s.d} fill={`var(--${s.tone})`} />
+              ),
+            )
+          }
+        </svg>
+        <span class="cover-text">
+          <span class="cover-title">{d.title}</span>
+          {d.subtitle && <span class="cover-subtitle">{d.subtitle}</span>}
+          <span class="cover-author">{author}</span>
+        </span>
+      </span>
+    </span>
+  </button>
+</li>

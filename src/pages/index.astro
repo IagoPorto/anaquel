@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import Book from "../components/Book.astro";
+import { config } from "../lib/config";
+import { canConvert, FORMATS } from "../lib/convert";
+import { strings } from "../lib/i18n";
+import { kindleReady } from "../lib/kindle";
+import { listBooks } from "../lib/library";
+
+const t = strings(Astro.request.headers.get("accept-language"));
+const collator = new Intl.Collator(t.lang, { numeric: true });
+const books = (await listBooks()).sort(
+  (a, b) => collator.compare(a.surname, b.surname) || collator.compare(a.title, b.title),
+);
+const formats = (await canConvert()) ? Object.keys(FORMATS) : [];
+const kindles = kindleReady() ? config.kindles.map((k) => k.name) : [];
+
+Astro.response.headers.set("Cache-Control", "private, no-cache");
+Astro.response.headers.set("Vary", "Accept-Language");
+---
+
+<Base lang={t.lang}>
+  <header class="cornice">
+    <h1>Anaquel</h1>
+    <p class="count"><span id="count">{books.length}</span> {books.length === 1 ? t.book : t.books}</p>
+    <div class="tools" role="search">
+      <input id="search" type="search" placeholder={t.search} aria-label={t.search} autocomplete="off" />
+      <select id="sort" aria-label={t.sort} autocomplete="off">
+        <option value="surname">{t.byAuthor}</option>
+        <option value="title">{t.byTitle}</option>
+        <option value="color">{t.byColor}</option>
+        <option value="added">{t.byRecent}</option>
+      </select>
+      <label class="add">
+        {t.add}
+        <input id="upload" type="file" accept=".epub,application/epub+zip" multiple />
+      </label>
+    </div>
+  </header>
+
+  <main class="bookcase">
+    <ul class="shelves" id="shelves">
+      {books.map((book) => <Book book={book} t={t} />)}
+    </ul>
+    {
+      books.length === 0 && (
+        <div class="note">
+          <h2>{t.emptyTitle}</h2>
+          <p>{t.emptyText}</p>
+        </div>
+      )
+    }
+    <div class="note" id="no-match" hidden><p>{t.noMatch}</p></div>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail">
+      <div class="detail-cover" id="detail-cover"></div>
+      <div class="detail-text">
+        <h2 id="detail-title"></h2>
+        <p class="detail-author" id="detail-author"></p>
+        <p class="detail-facts" id="detail-facts"></p>
+        <div class="actions">
+          <a class="action primary" id="download" download>{t.download}</a>
+          {kindles.map((name, i) => (
+            <button class="action" type="button" data-kindle={i} data-name={name}>
+              {t.kindle.replace("{name}", name)}
+            </button>
+          ))}
+        </div>
+        {
+          formats.length > 0 && (
+            <div class="formats" role="group" aria-label={t.convert}>
+              <span>{t.convert}</span>
+              {formats.map((f) => (
+                <button type="button" data-format={f}>{f.toUpperCase()}</button>
+              ))}
+            </div>
+          )
+        }
+        <p class="status" id="status" role="status"></p>
+        <div class="detail-description" id="detail-description"></div>
+      </div>
+      <button class="close" type="button" id="close" aria-label={t.close}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="drop" id="drop" hidden><p>{t.drop}</p></div>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <div id="strings" hidden data-strings={JSON.stringify(t)}></div>
+</Base>
+
+<script>
+  import "../scripts/library";
+</script>
