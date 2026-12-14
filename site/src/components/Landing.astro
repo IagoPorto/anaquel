@@ -1,0 +1,193 @@
+---
+import "@fontsource-variable/alegreya";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/jost";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/young-serif";
+import "../../../src/styles/global.css";
+import "../styles/landing.css";
+import { classics } from "../../../scripts/classics.mjs";
+import Volume from "../../../src/components/Volume.astro";
+import { designBook, designVars } from "../../../src/lib/design";
+import { surname } from "../../../src/lib/text";
+import { copy } from "../copy";
+import ShelfBook from "./ShelfBook.astro";
+
+interface Props {
+  lang: keyof typeof copy;
+}
+
+const t = copy[Astro.props.lang];
+const repo = "https://github.com/IagoPorto/anaquel";
+const commands = `git clone ${repo}.git
+cd anaquel
+cp .env.example .env && mkdir -p library
+docker compose up -d --build`;
+
+const find = (title: string) => {
+  const book = classics.find((b) => b[0] === title);
+  if (!book) throw new Error(`No classic called "${title}"`);
+  return book;
+};
+const heroTitles = ["Dracula", "Niebla", "Walden", "Luces de bohemia", "The Time Machine", "Moby-Dick; or, The Whale", "Frankenstein; or, The Modern Prometheus"];
+const hero = heroTitles.map(find);
+const [openTitle, openAuthor, openFileAs, openLanguage, , openPages] = find("Don Quijote de la Mancha");
+const openSurname = surname(openAuthor, openFileAs);
+const open = designBook({
+  title: openTitle,
+  authors: [openAuthor],
+  surname: openSurname,
+  language: openLanguage,
+  pages: openPages,
+});
+const shelf = classics.filter((b) => b[0] !== openTitle && !heroTitles.includes(b[0])).slice(0, 27);
+
+const sampleSurname = surname(t.sampleAuthor);
+const sample = designBook({
+  title: t.sampleTitle,
+  authors: [t.sampleAuthor],
+  surname: sampleSurname,
+  language: t.lang,
+  pages: 260,
+});
+
+const url = (path: string) => new URL(path, Astro.site).href;
+const self = t.lang === "en" ? "/" : "/es/";
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#24463c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url(self)} />
+    <link rel="alternate" hreflang="en" href={url("/")} />
+    <link rel="alternate" hreflang="es" href={url("/es/")} />
+    <link rel="alternate" hreflang="x-default" href={url("/")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={url(self)} />
+    <meta property="og:image" content={url("/og.jpg")} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="landing">
+    <header class="cornice">
+      <a class="brand" href={self}>Anaquel</a>
+      <nav>
+        <a href={t.other.href} lang={t.lang === "en" ? "es" : "en"}>{t.other.label}</a>
+        <a href={repo}>GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="bookcase" id="bookcase">
+        <section class="hero compartment">
+          <div class="hero-text">
+            <h1>{t.headline}</h1>
+            <p>{t.intro}</p>
+            <div class="ctas">
+              <a class="cta" href="#install">{t.install}</a>
+              <a class="cta quiet" href={repo}>{t.github}</a>
+            </div>
+          </div>
+          <div class="hero-books">
+            <ul class="stack" aria-label={t.hint}>
+              {hero.map((book) => <ShelfBook book={book} />)}
+            </ul>
+            <div class="open" style={designVars(open)}>
+              <Volume design={open} author={openAuthor} surname={openSurname} />
+            </div>
+          </div>
+        </section>
+        <ul class="shelves" aria-label={t.hint}>
+          {shelf.map((book) => <ShelfBook book={book} />)}
+        </ul>
+        <section class="bindery compartment">
+          <form id="bindery">
+            <h2>{t.tryTitle}</h2>
+            <p>{t.tryText}</p>
+            <label>{t.fieldTitle}<input name="title" value={t.sampleTitle} maxlength="90" autocomplete="off" /></label>
+            <label>{t.fieldAuthor}<input name="author" value={t.sampleAuthor} maxlength="60" autocomplete="off" /></label>
+            <label>
+              <span>{t.fieldPages} <output id="page-count">260</output></span>
+              <input name="pages" type="range" min="60" max="1000" step="10" value="260" autocomplete="off" />
+            </label>
+          </form>
+          <div class="display" id="display" style={designVars(sample)}>
+            <div class="closed"><Volume design={sample} author={t.sampleAuthor} surname={sampleSurname} /></div>
+            <div class="open"><Volume design={sample} author={t.sampleAuthor} surname={sampleSurname} /></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="paper">
+        <section class="real">
+          <h2>{t.realTitle}</h2>
+          <div class="pair">
+            <figure>
+              <ul class="stack">
+                {["Metamorphosis", "Dracula", "Les Misérables"].map((title) => (
+                  <ShelfBook book={find(title)} />
+                ))}
+              </ul>
+              <figcaption>
+                <h3>{t.thick}</h3>
+                <p>{t.thickText}</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <ul class="stack">
+                {["Jane Eyre", "The Republic", "Madame Bovary", "La Regenta"].map((title) => (
+                  <ShelfBook book={find(title)} />
+                ))}
+              </ul>
+              <figcaption>
+                <h3>{t.turn}</h3>
+                <p>{t.turnText}</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="rest">
+          <h2>{t.restTitle}</h2>
+          <dl>
+            {t.rest.map(([name, text]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+
+      <section class="install" id="install">
+        <div>
+          <h2>{t.installTitle}</h2>
+          <p>{t.installText}</p>
+        </div>
+        <div class="terminal">
+          <pre tabindex="0"><code id="commands">{commands}</code></pre>
+          <button type="button" id="copy" data-copied={t.copied}>{t.copy}</button>
+        </div>
+        <p>{t.installAfter} <a href={`${repo}#readme`}>{t.guide}</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>{t.foot}</p>
+      <p>{t.by}</p>
+    </footer>
+    <script>
+      import "../scripts/landing";
+    </script>
+  </body>
+</html>

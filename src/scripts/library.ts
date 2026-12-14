@@ -1,4 +1,5 @@
 import type { Strings } from "../lib/i18n";
+import { keepCoversInside } from "./shelf";
 
 interface BookData {
   id: string;
@@ -14,6 +15,7 @@ interface BookData {
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const t = JSON.parse($("strings").dataset.strings!) as Strings;
 const shelves = $("shelves");
+keepCoversInside(shelves);
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 const slots = [...shelves.querySelectorAll<HTMLElement>(".slot")].map((el) => {
@@ -21,21 +23,6 @@ const slots = [...shelves.querySelectorAll<HTMLElement>(".slot")].map((el) => {
   return { el, data, haystack: fold(`${data.title} ${data.author}`) };
 });
 const bySlot = new Map(slots.map((s) => [s.el, s.data]));
-
-// --- Keep an opened cover inside the window -------------------------------
-
-function makeRoom(event: Event) {
-  const slot = (event.target as Element).closest<HTMLElement>(".slot");
-  if (!slot) return;
-  const box = slot.getBoundingClientRect();
-  const height = slot.querySelector<HTMLElement>(".volume")!.offsetHeight;
-  // Roughly what the turned book takes, perspective included.
-  const right = box.left + height * 0.7 + box.width * 0.5;
-  const over = right - document.documentElement.clientWidth + 12;
-  slot.style.setProperty("--shift", `${over > 0 ? -over : 0}px`);
-}
-shelves.addEventListener("pointerover", makeRoom);
-shelves.addEventListener("focusin", makeRoom);
 
 // --- Search and sort ------------------------------------------------------
 
