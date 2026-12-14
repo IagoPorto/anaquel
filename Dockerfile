@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS build
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -6,7 +6,7 @@ COPY . .
 # Every dependency is plain JavaScript, so node_modules works on any platform.
 RUN npm run build && npm prune --omit=dev
 
-FROM node:24-trixie-slim
+FROM node:26-trixie-slim
 # calibre's ebook-convert does the format conversions. It is most of the image's size.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends calibre-bin calibre fonts-liberation \
