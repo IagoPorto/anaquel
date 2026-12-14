@@ -268,3 +268,15 @@ export function designBook(book: {
     art: { ...art, shapes: pick(r, MOTIFS)(r, art.width, art.height) },
   };
 }
+
+/** The CSS variables that Volume.astro and global.css draw a book from. */
+export const designVars = (d: Design): Record<string, string | number> => ({
+  "--w": d.width,
+  "--h": d.height,
+  "--cloth": d.palette.cloth,
+  "--ink": d.palette.ink,
+  "--accent": d.palette.accent,
+  "--spine-size": d.spineSize,
+  "--author-size": d.authorSize,
+  "--cover-size": d.coverSize,
+});

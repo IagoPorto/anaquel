@@ -1,7 +1,8 @@
 ---
 import type { Book } from "../lib/library";
-import { designBook } from "../lib/design";
+import { designBook, designVars } from "../lib/design";
 import type { Strings } from "../lib/i18n";
+import Volume from "./Volume.astro";
 
 interface Props {
   book: Book;
@@ -32,43 +33,11 @@ const data = {
   color: d.paletteIndex,
   added: book.addedAt,
 };
-const vars = {
-  "--w": d.width,
-  "--h": d.height,
-  "--cloth": d.palette.cloth,
-  "--ink": d.palette.ink,
-  "--accent": d.palette.accent,
-  "--spine-size": d.spineSize,
-  "--author-size": d.authorSize,
-  "--cover-size": d.coverSize,
-};
+const vars = designVars(d);
 ---
 
 <li class="slot" style={vars} data-book={JSON.stringify(data)}>
   <button class="book" type="button" aria-haspopup="dialog" aria-label={author ? `${book.title}, ${author}` : book.title}>
-    <span class:list={["volume", `face-${d.face}`, { caps: d.caps }]} aria-hidden="true">
-      <span class:list={["spine", `spine-${d.spine}`, { upward: d.upward }]}>
-        <span class="spine-title"><span>{d.title}</span></span>
-        <span class="spine-author">{book.surname}</span>
-      </span>
-      <span class:list={["cover", `cover-${d.cover}`]}>
-        <svg viewBox={`0 0 ${d.art.width} ${d.art.height}`} preserveAspectRatio="xMidYMid slice">
-          {
-            d.art.shapes.map((s) =>
-              s.stroke ? (
-                <path d={s.d} fill="none" stroke={`var(--${s.tone})`} stroke-width={s.stroke} />
-              ) : (
-                <path d={s.d} fill={`var(--${s.tone})`} />
-              ),
-            )
-          }
-        </svg>
-        <span class="cover-text">
-          <span class="cover-title">{d.title}</span>
-          {d.subtitle && <span class="cover-subtitle">{d.subtitle}</span>}
-          <span class="cover-author">{author}</span>
-        </span>
-      </span>
-    </span>
+    <Volume design={d} author={author} surname={book.surname} />
   </button>
 </li>

@@ -1,0 +1,20 @@
+---
+import Volume from "../../../src/components/Volume.astro";
+import { designBook, designVars } from "../../../src/lib/design";
+import { surname } from "../../../src/lib/text";
+import type { classics } from "../../../scripts/classics.mjs";
+
+interface Props {
+  book: (typeof classics)[number];
+}
+
+const [title, author, fileAs, language, , pages] = Astro.props.book;
+const last = surname(author, fileAs);
+const design = designBook({ title, authors: [author], surname: last, language, pages });
+---
+
+<li class="slot" style={designVars(design)}>
+  <button class="book" type="button" aria-label={`${title}, ${author}`}>
+    <Volume design={design} author={author} surname={last} />
+  </button>
+</li>

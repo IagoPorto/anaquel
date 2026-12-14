@@ -11,13 +11,15 @@ A self-hosted library for epubs that looks like a real bookcase. The bookcase is
 - `src/lib/design.ts` invents each binding from a seed (title + author). Changing it changes every book on every install, so do it on purpose.
 - `src/lib/epub.ts` reads metadata, `library.ts` scans and stores, `convert.ts` runs calibre, `kindle.ts` sends mail.
 
+- `site/` is the static landing page. It imports `Volume.astro`, `design.ts` and `global.css` from the app, so check both when you touch those. `site/src/scripts/landing.ts` redraws the markup of `Volume.astro` in the browser: keep them in step.
+
 ## Commands
 
 ```bash
 npm install
 npm run seed         # 40 placeholder books in ./library
 npm run dev
-npm run check && npm test && npm run build   # all must pass before a task is done
+npm run check && npm test && npm run build && npm run site:build   # all must pass before a task is done
 scripts/smoke.sh <image>                     # checks a Docker image, conversions included
 ```
 
