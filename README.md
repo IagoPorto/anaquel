@@ -125,7 +125,19 @@ npm run site:dev                                  # http://localhost:4321
 SITE_URL=https://your-domain npm run site:build   # writes site/dist
 ```
 
-`SITE_URL` goes into the canonical links and social previews. Any static host can serve `site/dist`.
+`SITE_URL` goes into the canonical links, social previews, `sitemap.xml` and `robots.txt`. Any static host can serve `site/dist`.
+
+Besides the two pages, the build writes what search engines and AI agents look for:
+
+- `sitemap.xml` with both languages, and `robots.txt`, which lets everyone in.
+- `llms.txt`, a summary and map of the site for language models ([llmstxt.org](https://llmstxt.org)), and `index.md` and `es/index.md`, each page as Markdown. The pages link to their Markdown version.
+- schema.org data (`SoftwareApplication`), Open Graph and Twitter card tags on each page.
+
+The text all comes from `site/src/copy.ts` (`site/src/facts.ts` builds the Markdown and schema.org from it), so they never drift apart.
+
+### Icons
+
+`npm run icons` draws `favicon.ico`, the PNG icons and the Apple touch icon from the same shapes as `public/favicon.svg`, for both the app and the landing page. Run it after changing the SVG, and change both.
 
 ## Ideas
 

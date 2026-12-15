@@ -15,7 +15,8 @@
     "test": "vitest run",
     "site:dev": "astro dev --root site",
     "site:build": "astro build --root site",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node scripts/seed.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.2.0",
