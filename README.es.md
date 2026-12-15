@@ -1,0 +1,162 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="72" alt="">
+
+# Anaquel
+
+**Tus epubs, en una estantería de verdad.**
+
+Una biblioteca para tu propio servidor donde cada libro tiene su lomo. Pasa el ratón por uno y saldrá del estante y se girará para enseñarte la portada.
+
+[English](README.md) · **Español**
+
+[![CI](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml/badge.svg)](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-2d5a4a.svg)](LICENSE)
+![Autoalojado](https://img.shields.io/badge/autoalojado-Docker-2d5a4a?logo=docker&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-SSR-2d5a4a?logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-2d5a4a?logo=typescript&logoColor=white)
+![calibre](https://img.shields.io/badge/conversiones-calibre-2d5a4a)
+
+<img src="docs/screenshots/bookcase-es.jpg" alt="Una estantería verde llena de clásicos, con Moby-Dick fuera del estante enseñando la portada">
+
+</div>
+
+Un *anaquel* es cada uno de los estantes de una librería. Los libros de estas imágenes son de prueba, creados con `npm run seed`: Anaquel inventa cada lomo y cada portada a partir del título y el autor.
+
+<table>
+  <tr>
+    <td width="66%" valign="top"><img src="docs/screenshots/open-book-es.jpg" alt="Moby-Dick abierto: los datos en la página izquierda; descargar, enviar al Kindle y otros formatos en la derecha"></td>
+    <td width="17%" valign="top"><img src="docs/screenshots/phone-shelf-es.jpg" alt="La estantería en un móvil"></td>
+    <td width="17%" valign="top"><img src="docs/screenshots/phone-book-es.jpg" alt="Un libro abierto en un móvil, en una sola página"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Pulsa un libro y se abre la tapa</sub></td>
+    <td align="center" colspan="2"><sub>En el móvil</sub></td>
+  </tr>
+</table>
+
+## Qué hace
+
+- **Inventa una encuadernación para cada libro.** Los colores, la tipografía, el lomo y la portada salen del título y el autor, así que un libro se ve igual siempre y en cualquier servidor.
+- **Imita a los libros de verdad.** El grosor sale de lo largo que es el libro. Los lomos en inglés se leen de arriba abajo; los españoles, franceses e italianos, de abajo arriba.
+- **Abre el libro.** Púlsalo y la tapa se abre: los datos y la sinopsis están en la página izquierda, y lo que puedes hacer con él, en la derecha.
+- **Descarga** el epub, o lo convierte a AZW3, MOBI, PDF, DOCX o TXT. Todas las conversiones las hace [calibre](https://calibre-ebook.com): Anaquel ejecuta su `ebook-convert`, y la imagen Docker ya lo trae.
+- **Envía al Kindle** por correo, a todos los Kindles que configures.
+- **Recibe libros nuevos** arrastrándolos o directamente desde la carpeta. Los PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT y TXT se convierten a epub al entrar, también con calibre.
+- **Busca y ordena** por autor, título, fecha en que se añadió o color.
+- **Habla** español e inglés, según tu navegador.
+
+No hay base de datos: la carpeta de epubs es la biblioteca. Anaquel nunca cambia, renombra ni borra tus archivos.
+
+## Instalarlo
+
+En cualquier servidor Linux, NAS o Raspberry Pi con [Docker](https://docs.docker.com/engine/install/):
+
+```bash
+git clone https://github.com/IagoPorto/anaquel.git
+cd anaquel
+./install.sh
+```
+
+El instalador te pregunta dónde están tus epubs, qué puerto usar, una contraseña opcional y, si quieres, los datos de tu Kindle. Después construye y arranca Anaquel y te dice su dirección. La primera vez tarda unos minutos, porque la imagen incluye [calibre](https://calibre-ebook.com) para las conversiones.
+
+Para actualizar, `git pull` y otra vez `./install.sh`. Tus ajustes se quedan en `.env`.
+
+El botón **?** de arriba de la estantería abre una página de ayuda. Te dice si las conversiones y el envío al Kindle están activados, y cómo activarlos.
+
+### A mano
+
+```bash
+cp .env.example .env    # pon en LIBRARY_PATH la carpeta de tus epubs
+mkdir -p library
+docker compose up -d --build
+```
+
+Abre `http://tu-servidor:4321`.
+
+### Sin Docker
+
+Necesitas [Node](https://nodejs.org) 24 o posterior y, para las conversiones, calibre:
+
+| Sistema | calibre |
+|---|---|
+| macOS | `brew install --cask calibre` |
+| Debian, Ubuntu | `sudo apt install calibre` |
+| Windows | `winget install calibre.calibre` |
+
+O descárgalo de [calibre-ebook.com](https://calibre-ebook.com/download). Anaquel lo busca en el `PATH` o donde lo dejan los instaladores de macOS y Windows, y lo detecta en menos de 30 segundos después de instalarlo, sin reiniciar.
+
+```bash
+npm ci && npm run build
+LIBRARY_DIR=/ruta/a/los/epubs DATA_DIR=./data PORT=4321 npm start
+```
+
+### Ajustes
+
+Todos son opcionales y van en `.env`.
+
+| Variable | Qué es |
+|---|---|
+| `LIBRARY_PATH` | Carpeta con tus epubs en el servidor. Incluye las subcarpetas. |
+| `ANAQUEL_PORT` | Puerto en el servidor. `4321` si no lo pones. |
+| `PUID`, `PGID` | Usuario dueño de esa carpeta (`id -u`, `id -g`). Para subir libros hace falta permiso de escritura. |
+| `ANAQUEL_USER`, `ANAQUEL_PASSWORD` | Pide este usuario y contraseña. Sin ellos, cualquiera que llegue al servidor puede usar la biblioteca. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Cuenta de correo con la que se envía al Kindle. |
+| `KINDLE_EMAILS` | Uno o varios Kindles: `Ana:ana_123@kindle.com,Leo:leo_456@kindle.com` |
+
+Anaquel está pensado para la red de casa o una VPN como Tailscale. Para ponerlo en internet, pon una contraseña y un proxy inverso con HTTPS.
+
+### Enviar al Kindle
+
+1. En Amazon, ve a **Contenido y dispositivos → Preferencias → Configuración de documentos personales**.
+2. Copia la dirección de tu Kindle en `KINDLE_EMAILS`.
+3. Añade tu dirección de `SMTP_FROM` a los remitentes aprobados en esa misma página. Amazon descarta sin avisar todo lo demás.
+
+Con Gmail, usa `smtp.gmail.com`, el puerto `587` y una [contraseña de aplicación](https://myaccount.google.com/apppasswords). Amazon acepta hasta 50 MB por correo.
+
+## Desarrollo
+
+Necesita Node 24.
+
+```bash
+npm install
+npm run seed    # 40 clásicos de prueba en ./library
+npm run dev     # http://localhost:4321
+```
+
+`npm run check`, `npm test` y `npm run build` tienen que pasar. Las conversiones funcionan cuando calibre está instalado (mira arriba). Hasta entonces, sus botones salen en gris.
+
+| Ruta | Qué hay |
+|---|---|
+| `src/lib/design.ts` | Inventa las encuadernaciones: paletas, tipografías y portadas |
+| `src/lib/epub.ts`, `library.ts` | Leen los epubs y guardan el índice |
+| `src/lib/convert.ts`, `kindle.ts` | calibre y el correo |
+| `src/components/Volume.astro`, `src/styles/global.css` | Los libros en 3D y la estantería |
+| `site/` | La web de presentación |
+
+Las secciones de publicar versiones, la web de presentación y los iconos están en el [README en inglés](README.md#releasing).
+
+## Ideas
+
+- [ ] Catálogo OPDS, para ver la biblioteca desde los lectores de ebooks
+- [ ] Estantes por colección o serie
+- [ ] Elegir a mano la encuadernación de un libro
+- [ ] Otras estanterías: pino, blanca, de noche
+
+## Hecho con
+
+Anaquel es una capa fina sobre software libre que hace buena parte del trabajo:
+
+| Proyecto | Qué hace aquí | Licencia |
+|---|---|---|
+| [calibre](https://calibre-ebook.com), de Kovid Goyal | Todas las conversiones de formato, en los dos sentidos | GPL v3 |
+| [Astro](https://astro.build) y `@astrojs/node` | Las páginas y el servidor | MIT |
+| [fflate](https://github.com/101arrowz/fflate) y [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) | Abren los epubs y leen sus metadatos | MIT |
+| [Nodemailer](https://nodemailer.com) | Envía los libros al Kindle | MIT-0 |
+| Young Serif, Jost, Alegreya, Bodoni Moda y Barlow Condensed, a través de [Fontsource](https://fontsource.org) | Las tipografías, en la página y en los lomos | SIL Open Font License |
+
+calibre no forma parte del código de Anaquel ni se enlaza con él: Anaquel ejecuta `ebook-convert` como un programa aparte, si está instalado. La imagen Docker lo instala desde el paquete `calibre` de Debian, así que la imagen también contiene software GPL v3. Su código está en [github.com/kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) y en Debian.
+
+## Licencia
+
+El código de Anaquel es [MIT](LICENSE). calibre y los demás proyectos de arriba mantienen sus licencias. Añade solo libros que tengas derecho a guardar.
