@@ -1,19 +1,39 @@
 <div align="center">
 
+<img src="public/favicon.svg" width="72" alt="">
+
 # Anaquel
 
 **Your epubs, on a real bookcase.**
 
 A self-hosted library where every book has a spine. Hover over one and it slides off the shelf and turns to show its cover.
 
-[![CI](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml/badge.svg)](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+**English** · [Español](README.es.md)
 
-![A green bookcase full of classics, with Don Quijote pulled out to show its cover](docs/bookcase.jpg)
+[![CI](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml/badge.svg)](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2d5a4a.svg)](LICENSE)
+![Self-hosted](https://img.shields.io/badge/self--hosted-Docker-2d5a4a?logo=docker&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-SSR-2d5a4a?logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-2d5a4a?logo=typescript&logoColor=white)
+![calibre](https://img.shields.io/badge/conversions-calibre-2d5a4a)
+
+<img src="docs/screenshots/bookcase-en.jpg" alt="A green bookcase full of classics, with Moby-Dick pulled out of the shelf to show its cover">
 
 </div>
 
-*Anaquel* is Spanish for a single shelf in a bookcase.
+*Anaquel* is Spanish for a single shelf in a bookcase. The books in these pictures are placeholders made by `npm run seed`: every spine and cover is invented by Anaquel from the title and author.
+
+<table>
+  <tr>
+    <td width="66%" valign="top"><img src="docs/screenshots/open-book-en.jpg" alt="Moby-Dick open: details on the left page; download, Send to Kindle and other formats on the right"></td>
+    <td width="17%" valign="top"><img src="docs/screenshots/phone-shelf-en.jpg" alt="The bookcase on a phone"></td>
+    <td width="17%" valign="top"><img src="docs/screenshots/phone-book-en.jpg" alt="A book open on a phone, as one page"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Click a book and its cover swings open</sub></td>
+    <td align="center" colspan="2"><sub>On a phone</sub></td>
+  </tr>
+</table>
 
 ## What it does
 

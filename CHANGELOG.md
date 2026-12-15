@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The README has screenshots of the bookcase and the open book, on desktop and phone, and a Spanish version, `README.es.md`.
+
 ## 0.1.0 (2026-12-15)
 
 The first release.
