@@ -30,17 +30,46 @@ There is no database: the folder of epubs is the library. Anaquel never changes,
 
 ## Run it
 
-You need Docker. The first build takes a few minutes, because the image includes [calibre](https://calibre-ebook.com) for the conversions.
+On any Linux server, NAS or Raspberry Pi with [Docker](https://docs.docker.com/engine/install/):
 
 ```bash
 git clone https://github.com/IagoPorto/anaquel.git
 cd anaquel
+./install.sh
+```
+
+The installer asks where your epubs are, which port to use, an optional password and, if you like, your Kindle details. Then it builds and starts Anaquel and prints its address. The first build takes a few minutes, because the image includes [calibre](https://calibre-ebook.com) for the conversions.
+
+To update, run `git pull` and `./install.sh` again. It keeps your settings in `.env`.
+
+The **?** button at the top of the bookcase opens a help page. It shows whether conversions and Send to Kindle are on, and how to turn them on.
+
+### By hand
+
+```bash
 cp .env.example .env    # set LIBRARY_PATH to your epubs
 mkdir -p library
 docker compose up -d --build
 ```
 
 Open `http://your-server:4321`.
+
+### Without Docker
+
+You need [Node](https://nodejs.org) 24 or later and, for conversions, calibre:
+
+| System | calibre |
+|---|---|
+| macOS | `brew install --cask calibre` |
+| Debian, Ubuntu | `sudo apt install calibre` |
+| Windows | `winget install calibre.calibre` |
+
+Or download it from [calibre-ebook.com](https://calibre-ebook.com/download). Anaquel finds it on the `PATH` or where the macOS and Windows installers put it, and picks it up within 30 seconds of installing, with no restart.
+
+```bash
+npm ci && npm run build
+LIBRARY_DIR=/path/to/epubs DATA_DIR=./data PORT=4321 npm start
+```
 
 ### Settings
 
@@ -49,6 +78,7 @@ All of them are optional and live in `.env`.
 | Variable | What it is |
 |---|---|
 | `LIBRARY_PATH` | Folder with your epubs on the host. Subfolders are included. |
+| `ANAQUEL_PORT` | Port on the host. `4321` if unset. |
 | `PUID`, `PGID` | User that owns that folder (`id -u`, `id -g`). Uploads need write access. |
 | `ANAQUEL_USER`, `ANAQUEL_PASSWORD` | Asks for this user and password. Without them, anyone who can reach the server can use the library. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Mail account used to send to Kindle. |
@@ -74,7 +104,7 @@ npm run seed    # 40 placeholder classics in ./library
 npm run dev     # http://localhost:4321
 ```
 
-`npm run check`, `npm test` and `npm run build` must pass. Conversions show up if `ebook-convert` (calibre) is in your `PATH`.
+`npm run check`, `npm test` and `npm run build` must pass. Conversions work once calibre is installed (see above). Until then their buttons are greyed out.
 
 | Path | What's there |
 |---|---|

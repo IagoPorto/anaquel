@@ -13,7 +13,7 @@ const books = (await listBooks()).sort(
   (a, b) => collator.compare(a.surname, b.surname) || collator.compare(a.title, b.title),
 );
 const converter = await canConvert();
-const formats = converter ? Object.keys(FORMATS) : [];
+const formats = Object.keys(FORMATS);
 // Uploads in other formats become epubs, when calibre is there to do it.
 const sources = converter ? [...SOURCES] : [];
 const sourceList = new Intl.ListFormat(t.lang, { type: "disjunction" }).format(
@@ -38,6 +38,7 @@ Astro.response.headers.set("Vary", "Accept-Language");
         <option value="color">{t.byColor}</option>
         <option value="added">{t.byRecent}</option>
       </select>
+      <a class="help-link" href="/help" title={t.help} aria-label={t.help}>?</a>
       <label class="add">
         {t.add}
         <input id="upload" type="file" accept={accept} data-sources={sources.join(" ")} multiple />
@@ -84,17 +85,30 @@ Astro.response.headers.set("Vary", "Accept-Language");
               {t.kindle.replace("{name}", name)}
             </button>
           ))}
+          {kindles.length === 0 && (
+            <button class="action" type="button" disabled aria-describedby="kindle-off">
+              {t.sendToKindle}
+            </button>
+          )}
         </div>
-        {
-          formats.length > 0 && (
-            <div class="formats" role="group" aria-label={t.convert}>
-              <h3 class="page-head">{t.convert}</h3>
-              {formats.map((f) => (
-                <button type="button" data-format={f}>{f.toUpperCase()}</button>
-              ))}
-            </div>
-          )
-        }
+        {kindles.length === 0 && (
+          <p class="off" id="kindle-off">
+            {t.needsMail} <a href="/help#kindle">{t.howTo}</a>
+          </p>
+        )}
+        <div class="formats" role="group" aria-label={t.convert}>
+          <h3 class="page-head">{t.convert}</h3>
+          {formats.map((f) => (
+            <button type="button" data-format={f} disabled={!converter} aria-describedby={converter ? undefined : "formats-off"}>
+              {f.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        {!converter && (
+          <p class="off" id="formats-off">
+            {t.needsCalibre} <a href="/help#calibre">{t.howTo}</a>
+          </p>
+        )}
         <p class="status" id="status" role="status"></p>
         {sources.length > 0 && <p class="page-note">{t.otherSources.replace("{formats}", sourceList)}</p>}
         <span class="fleuron" aria-hidden="true">❦</span>
