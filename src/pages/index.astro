@@ -104,6 +104,11 @@ Astro.response.headers.set("Vary", "Accept-Language");
             </button>
           ))}
         </div>
+        {converter && (
+          <p class="off">
+            <a href="https://calibre-ebook.com" rel="noopener noreferrer">{t.byCalibre}</a>
+          </p>
+        )}
         {!converter && (
           <p class="off" id="formats-off">
             {t.needsCalibre} <a href="/help#calibre">{t.howTo}</a>

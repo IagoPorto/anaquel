@@ -20,9 +20,9 @@ A self-hosted library where every book has a spine. Hover over one and it slides
 - **Invents a binding for every book.** Colours, typeface, spine and cover art come from the title and author, so a book looks the same every time and on every server.
 - **Follows how real books look.** Thickness comes from the book's length. English spines read top to bottom; Spanish, French and Italian ones read bottom to top.
 - **Opens the book.** Click it and the cover swings open: the details and blurb are on the left page, and what you can do with the book is on the right.
-- **Downloads** the epub, or converts it to AZW3, MOBI, PDF, DOCX or TXT.
+- **Downloads** the epub, or converts it to AZW3, MOBI, PDF, DOCX or TXT. [calibre](https://calibre-ebook.com) does every conversion: Anaquel runs its `ebook-convert`, and the Docker image comes with it.
 - **Sends to Kindle** by email, to as many Kindles as you set up.
-- **Takes new books** by drag and drop, or straight from the folder. PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT and TXT files are converted to epub on the way in.
+- **Takes new books** by drag and drop, or straight from the folder. PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT and TXT files are converted to epub on the way in, by calibre too.
 - **Searches and sorts** by author, title, date added or colour.
 - **Speaks** Spanish and English, following your browser.
 
@@ -154,6 +154,20 @@ The text all comes from `site/src/copy.ts` (`site/src/facts.ts` builds the Markd
 - [ ] Choose a book's binding by hand
 - [ ] Other bookcases: pine, white, night
 
+## Built on
+
+Anaquel is a thin layer over free software that does a lot of the work:
+
+| Project | What it does here | License |
+|---|---|---|
+| [calibre](https://calibre-ebook.com), by Kovid Goyal | Every format conversion, in both directions | GPL v3 |
+| [Astro](https://astro.build) and `@astrojs/node` | The pages and the server | MIT |
+| [fflate](https://github.com/101arrowz/fflate) and [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) | Open epubs and read their metadata | MIT |
+| [Nodemailer](https://nodemailer.com) | Sends books to Kindle | MIT-0 |
+| Young Serif, Jost, Alegreya, Bodoni Moda and Barlow Condensed, through [Fontsource](https://fontsource.org) | The typefaces, on the page and on the spines | SIL Open Font License |
+
+calibre is not part of Anaquel's code and is never linked into it: Anaquel runs `ebook-convert` as a separate program, if it is installed. The Docker image installs it from Debian's `calibre` package, so the image also contains GPL v3 software. Its source is at [github.com/kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) and in Debian.
+
 ## License
 
-[MIT](LICENSE). Only add books you have the right to keep.
+Anaquel's own code is [MIT](LICENSE). calibre and the other projects above keep their own licenses. Only add books you have the right to keep.
