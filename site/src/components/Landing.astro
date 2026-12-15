@@ -11,6 +11,7 @@ import Volume from "../../../src/components/Volume.astro";
 import { designBook, designVars } from "../../../src/lib/design";
 import { surname } from "../../../src/lib/text";
 import { copy } from "../copy";
+import { author, commands, pagePath, repo, structuredData } from "../facts";
 import ShelfBook from "./ShelfBook.astro";
 
 interface Props {
@@ -18,11 +19,6 @@ interface Props {
 }
 
 const t = copy[Astro.props.lang];
-const repo = "https://github.com/IagoPorto/anaquel";
-const commands = `git clone ${repo}.git
-cd anaquel
-cp .env.example .env && mkdir -p library
-docker compose up -d --build`;
 
 const find = (title: string) => {
   const book = classics.find((b) => b[0] === title);
@@ -52,7 +48,13 @@ const sample = designBook({
 });
 
 const url = (path: string) => new URL(path, Astro.site).href;
-const self = t.lang === "en" ? "/" : "/es/";
+const self = pagePath(t);
+const imageAlt =
+  t.lang === "en"
+    ? "Anaquel's bookcase: invented spines on a shelf, and Don Quijote pulled out to show its cover."
+    : "La estantería de Anaquel: lomos inventados en una balda, y el Quijote fuera enseñando su portada.";
+// Escaped so the JSON can never close its script tag.
+const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -62,20 +64,37 @@ const self = t.lang === "en" ? "/" : "/es/";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
+    <meta name="author" content={author} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#24463c" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={url(self)} />
     <link rel="alternate" hreflang="en" href={url("/")} />
     <link rel="alternate" hreflang="es" href={url("/es/")} />
     <link rel="alternate" hreflang="x-default" href={url("/")} />
+    <link rel="alternate" type="text/markdown" href={url(`${self}index.md`)} title="Markdown" />
+    <link rel="sitemap" type="application/xml" href={url("/sitemap.xml")} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anaquel" />
+    <meta property="og:locale" content={t.lang === "en" ? "en_GB" : "es_ES"} />
+    <meta property="og:locale:alternate" content={t.lang === "en" ? "es_ES" : "en_GB"} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={url(self)} />
     <meta property="og:image" content={url("/og.jpg")} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.description} />
+    <meta name="twitter:image" content={url("/og.jpg")} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={ld} />
   </head>
   <body class="landing">
     <header class="cornice">

@@ -1,0 +1,33 @@
+import type { APIRoute } from "astro";
+import { copy } from "../copy";
+import { repo } from "../facts";
+
+// https://llmstxt.org: a map of the site for language models and the agents built on them.
+export const GET: APIRoute = ({ site }) => {
+  const url = (path: string) => new URL(path, site).href;
+  const t = copy.en;
+  const body = `# Anaquel
+
+> ${t.description}
+
+Anaquel is a self-hosted web app for a folder of epub files. It shows them as a bookcase with invented spines and covers, converts them with calibre, and emails them to Kindles. It runs in Docker on a home server, NAS or Raspberry Pi, has no database and is free under the MIT licence.
+
+Key facts:
+
+- Install: clone the repository and run \`docker compose up -d --build\`. It listens on port 4321.
+- Formats out: AZW3, MOBI, PDF, DOCX, TXT. Formats in: EPUB, and PDF, MOBI, AZW3, FB2, DOCX, ODT or TXT converted to epub.
+- Languages: English and Spanish, following the browser.
+- Privacy: no accounts, no tracking, no calls to outside services except the mail server you configure for Kindle.
+
+## Docs
+
+- [About Anaquel](${url("/index.md")}): what it does and how to install it
+- [Anaquel en español](${url("/es/index.md")}): la misma página, en español
+- [README](${repo}#readme): full setup, every setting, Send to Kindle
+
+## Optional
+
+- [Source code](${repo}): TypeScript and Astro
+`;
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+};

@@ -27,7 +27,7 @@ const en = {
   rest: [
     ["Converts", "From epub to AZW3, MOBI, PDF, DOCX or TXT, with calibre inside."],
     ["Sends to Kindle", "One click and the book goes by email, to as many Kindles as there are at home."],
-    ["Takes books in", "Drag epubs onto the page, or copy them into the folder."],
+    ["Takes books in", "Drag epubs onto the page, or copy them into the folder. PDF, MOBI or DOCX? They come in as epubs."],
     ["Finds them", "Search by title or author. Sort by author, title, date or, why not, colour."],
     ["Keeps it simple", "No database. Your folder of epubs is the library, and Anaquel never changes your files."],
     ["Stays yours", "Free, open source and on your own server. No accounts, no tracking."],
@@ -73,7 +73,7 @@ const es: Copy = {
   rest: [
     ["Convierte", "De epub a AZW3, MOBI, PDF, DOCX o TXT, con calibre incluido."],
     ["Envía al Kindle", "Un clic y el libro sale por correo, a todos los Kindles que haya en casa."],
-    ["Recibe libros", "Arrastra epubs a la página o cópialos en la carpeta."],
+    ["Recibe libros", "Arrastra epubs a la página o cópialos en la carpeta. ¿PDF, MOBI o DOCX? Entran convertidos a epub."],
     ["Los encuentra", "Busca por título o autor. Ordena por autor, título, fecha o, por qué no, color."],
     ["Es sencillo", "Sin base de datos. Tu carpeta de epubs es la biblioteca, y Anaquel nunca cambia tus archivos."],
     ["Es tuyo", "Gratis, de código abierto y en tu servidor. Sin cuentas ni rastreo."],
