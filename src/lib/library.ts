@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { config } from "./config";
+import { canConvert, toEpub, type Source } from "./convert";
 import { readEpub, type EpubMeta } from "./epub";
 import { safeFileName } from "./text";
 
@@ -110,17 +111,28 @@ export async function getBook(id: string): Promise<Book | null> {
 export const bookPath = (book: Book) => path.join(config.libraryDir, book.file);
 
 export class UploadError extends Error {
-  constructor(public code: "too-large" | "not-epub") {
+  constructor(public code: "too-large" | "not-epub" | "no-converter" | "unreadable") {
     super(code);
   }
 }
 
-/** Streams an upload to disk, checks that it is an epub and files it under its own title. */
-export async function addBook(body: ReadableStream<Uint8Array>): Promise<string> {
+/**
+ * Streams an upload to disk, turns it into an epub if it is another format,
+ * checks it and files it under its own title. `name` is the uploaded file's name,
+ * which calibre falls back on for the title.
+ */
+export async function addBook(
+  body: ReadableStream<Uint8Array>,
+  from: "epub" | Source = "epub",
+  name = "",
+): Promise<string> {
   await fs.mkdir(config.libraryDir, { recursive: true });
-  const tmp = path.join(config.libraryDir, `.upload-${randomUUID()}`);
+  // Hidden, so a scan never picks up a half-written book.
+  const work = path.join(config.libraryDir, `.upload-${randomUUID()}`);
+  await fs.mkdir(work);
   try {
-    const handle = await fs.open(tmp, "wx");
+    const input = path.join(work, `${safeFileName(name.replace(/\.[^.]*$/, ""))}.${from}`);
+    const handle = await fs.open(input, "wx");
     try {
       let bytes = 0;
       for await (const chunk of body as unknown as AsyncIterable<Uint8Array>) {
@@ -132,25 +144,38 @@ export async function addBook(body: ReadableStream<Uint8Array>): Promise<string>
       await handle.close();
     }
 
+    let file = input;
+    if (from !== "epub") {
+      if (!(await canConvert())) throw new UploadError("no-converter");
+      file = path.join(work, "converted.epub");
+      try {
+        await toEpub(input, file, from);
+      } catch (error) {
+        console.warn(`Could not convert an uploaded ${from}:`, (error as Error).message);
+        throw new UploadError("unreadable");
+      }
+      if ((await fs.stat(file)).size > config.maxEpubBytes) throw new UploadError("too-large");
+    }
+
     let meta: EpubMeta;
     try {
-      meta = readEpub(await fs.readFile(tmp));
+      meta = readEpub(await fs.readFile(file));
     } catch {
-      throw new UploadError("not-epub");
+      throw new UploadError(from === "epub" ? "not-epub" : "unreadable");
     }
 
     const base = safeFileName([meta.title || "Untitled", meta.authors[0]].filter(Boolean).join(" - "));
     for (let n = 1; ; n++) {
-      const name = n === 1 ? `${base}.epub` : `${base} (${n}).epub`;
+      const target = n === 1 ? `${base}.epub` : `${base} (${n}).epub`;
       try {
         // link() fails if the name is taken, so an upload can never overwrite a book.
-        await fs.link(tmp, path.join(config.libraryDir, name));
-        return name;
+        await fs.link(file, path.join(config.libraryDir, target));
+        return target;
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
       }
     }
   } finally {
-    await fs.rm(tmp, { force: true });
+    await fs.rm(work, { recursive: true, force: true });
   }
 }

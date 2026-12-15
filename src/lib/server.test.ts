@@ -67,6 +67,16 @@ describe("library", () => {
     expect((await fs.readdir(path.join(root, "books"))).filter((f) => f.startsWith("."))).toEqual([]);
   });
 
+  it("turns other formats into epubs only when it can, and leaves nothing behind", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    // Without calibre there is no converter; with it, these bytes are no PDF.
+    await expect(lib.addBook(stream(new Uint8Array([1, 2, 3])), "pdf", "../../x.pdf")).rejects.toThrow(
+      /no-converter|unreadable/,
+    );
+    expect((await fs.readdir(path.join(root, "books"))).filter((f) => f.startsWith("."))).toEqual([]);
+    expect(await lib.listBooks()).toHaveLength(2);
+  });
+
   it("finds books in subfolders and skips broken ones", async () => {
     const dir = path.join(root, "books", "sub");
     await fs.mkdir(dir);

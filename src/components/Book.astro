@@ -18,6 +18,9 @@ const fileSize = (bytes: number) => {
     : `${mb.toLocaleString(t.lang, { maximumFractionDigits: 1 })} MB`;
 };
 const author = book.authors.join(", ");
+// About 300 words a page and 250 words a minute.
+const hours = Math.round((book.pages * 1.2) / 60);
+const reading = hours < 1 ? t.underHour : hours === 1 ? t.hour : t.hours.replace("{n}", String(hours));
 const data = {
   id: book.id,
   title: book.title,
@@ -30,6 +33,7 @@ const data = {
     t.pages.replace("{n}", String(book.pages)),
     fileSize(book.size),
   ].filter(Boolean),
+  reading,
   color: d.paletteIndex,
   added: book.addedAt,
 };
