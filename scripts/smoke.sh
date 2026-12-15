@@ -14,6 +14,8 @@ for _ in $(seq 30); do curl -fs "$base/healthz" >/dev/null && break; sleep 1; do
 page=$(curl -fs "$base/")
 [ "$(grep -o 'class="slot"' <<<"$page" | wc -l)" -eq 40 ]
 grep -q 'data-format="azw3"' <<<"$page"
+# The image ships calibre, so the help page must say conversions are on.
+curl -fs "$base/help" | grep -q 'class="state on"'
 
 # The shortest book keeps the conversions quick.
 id=$(grep -oE 'data-book="[^"]+Metamorphosis' <<<"$page" | grep -oE '[0-9a-f]{12}' | tail -1)

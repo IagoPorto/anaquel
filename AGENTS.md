@@ -21,6 +21,7 @@ npm run seed         # 40 placeholder books in ./library
 npm run dev
 npm run check && npm test && npm run build && npm run site:build   # all must pass before a task is done
 scripts/smoke.sh <image>                     # checks a Docker image, conversions included
+./install.sh                                 # what users run on their server: asks, writes .env, starts Docker
 ```
 
 ## Rules

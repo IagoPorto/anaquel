@@ -39,6 +39,36 @@ const es = {
   hour: "una hora de lectura",
   underHour: "menos de una hora de lectura",
   close: "Cerrar",
+  howTo: "¿Cómo lo activo?",
+  sendToKindle: "Enviar a Kindle",
+  needsCalibre: "Necesita calibre en el servidor.",
+  needsMail: "Necesita una cuenta de correo en el servidor.",
+  help: "Ayuda",
+  helpTitle: "Poner Anaquel a punto",
+  helpIntro:
+    "Para tener la estantería basta con tus epubs. Estas dos funciones necesitan algo más en el servidor, y aquí ves si ya lo tiene.",
+  ready: "Activado",
+  notReady: "Sin activar",
+  calibreTitle: "Convertir formatos",
+  calibreText:
+    "Para pasar libros a AZW3, MOBI, PDF, DOCX o TXT, y para subir PDF, MOBI o DOCX, Anaquel usa calibre, un programa libre y gratuito.",
+  calibreDocker: "Con Docker no tienes que hacer nada: la imagen ya lo trae.",
+  calibreOwn: "Sin Docker, instálalo en el ordenador donde corre Anaquel:",
+  calibreDownload: "o descárgalo de calibre-ebook.com",
+  calibreDone: "Cuando termine, recarga esta página. No hace falta reiniciar Anaquel.",
+  kindleTitle: "Enviar a Kindle",
+  kindleText:
+    "Anaquel manda el libro por correo a la dirección de tu Kindle, así que necesita una cuenta de correo desde la que enviarlo.",
+  kindleSteps: [
+    "En Amazon, entra en Contenido y dispositivos → Preferencias → Configuración de documentos personales y copia la dirección de tu Kindle.",
+    "En esa misma página, añade a los remitentes aprobados el correo que va a enviar los libros. Amazon tira sin avisar todo lo demás.",
+    "Escribe los datos en el archivo .env de Anaquel, en el servidor:",
+    "Reinicia Anaquel. Con Docker: docker compose up -d",
+  ],
+  kindleEnv: "SMTP_HOST=smtp.gmail.com\nSMTP_USER=tu@gmail.com\nSMTP_PASSWORD=contraseña-de-aplicación\nKINDLE_EMAILS=Mi Kindle:tu_nombre@kindle.com",
+  kindleGmail: "Con Gmail usa una contraseña de aplicación, no la de tu cuenta.",
+  kindleReadyFor: "Envía a: {names}.",
+  back: "Volver a la estantería",
 };
 
 const en: typeof es = {
@@ -82,6 +112,36 @@ const en: typeof es = {
   hour: "about an hour of reading",
   underHour: "under an hour of reading",
   close: "Close",
+  howTo: "How do I turn this on?",
+  sendToKindle: "Send to Kindle",
+  needsCalibre: "Needs calibre on the server.",
+  needsMail: "Needs a mail account on the server.",
+  help: "Help",
+  helpTitle: "Setting Anaquel up",
+  helpIntro:
+    "Your epubs are all the bookcase needs. These two features need something more on the server, and this page shows whether it is there.",
+  ready: "On",
+  notReady: "Off",
+  calibreTitle: "Converting formats",
+  calibreText:
+    "To turn books into AZW3, MOBI, PDF, DOCX or TXT, and to add PDF, MOBI or DOCX files, Anaquel uses calibre, which is free and open source.",
+  calibreDocker: "With Docker there is nothing to do: the image already has it.",
+  calibreOwn: "Without Docker, install it on the computer that runs Anaquel:",
+  calibreDownload: "or download it from calibre-ebook.com",
+  calibreDone: "When it is done, reload this page. Anaquel does not need a restart.",
+  kindleTitle: "Send to Kindle",
+  kindleText:
+    "Anaquel emails the book to your Kindle's address, so it needs a mail account to send it from.",
+  kindleSteps: [
+    "In Amazon, go to Content & Devices → Preferences → Personal Document Settings and copy your Kindle's address.",
+    "On that same page, add the address that will send the books to the approved senders. Amazon silently drops everything else.",
+    "Put the details in Anaquel's .env file, on the server:",
+    "Restart Anaquel. With Docker: docker compose up -d",
+  ],
+  kindleEnv: "SMTP_HOST=smtp.gmail.com\nSMTP_USER=you@gmail.com\nSMTP_PASSWORD=app-password\nKINDLE_EMAILS=My Kindle:your_name@kindle.com",
+  kindleGmail: "With Gmail, use an app password, not your account's password.",
+  kindleReadyFor: "Sends to: {names}.",
+  back: "Back to the bookcase",
 };
 
 export type Strings = typeof es;
