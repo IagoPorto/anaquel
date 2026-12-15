@@ -69,6 +69,7 @@ const es = {
   kindleGmail: "Con Gmail usa una contraseña de aplicación, no la de tu cuenta.",
   kindleReadyFor: "Envía a: {names}.",
   back: "Volver a la estantería",
+  version: "Anaquel {version}",
 };
 
 const en: typeof es = {
@@ -142,6 +143,7 @@ const en: typeof es = {
   kindleGmail: "With Gmail, use an app password, not your account's password.",
   kindleReadyFor: "Sends to: {names}.",
   back: "Back to the bookcase",
+  version: "Anaquel {version}",
 };
 
 export type Strings = typeof es;

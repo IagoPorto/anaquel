@@ -114,7 +114,15 @@ npm run dev     # http://localhost:4321
 | `src/components/Volume.astro`, `src/styles/global.css` | The 3D books and the bookcase |
 | `site/` | The landing page |
 
-Pushing a `vX.Y.Z` tag publishes the image to `ghcr.io/iagoporto/anaquel` for amd64 and arm64.
+### Releasing
+
+1. In a PR, set `version` in `package.json` and rename `## Unreleased` in `CHANGELOG.md` to `## X.Y.Z (date)`, with a fresh `## Unreleased` above it. Merge it.
+2. Tag `main` and push the tag:
+   ```bash
+   git tag -a vX.Y.Z -m "Anaquel X.Y.Z" && git push origin vX.Y.Z
+   ```
+
+The tag publishes the image to `ghcr.io/iagoporto/anaquel` as `X.Y.Z`, `X.Y` and `latest`, for amd64 and arm64, and creates the GitHub release with that version's notes from the changelog. The help page shows which version is running.
 
 ### Landing page
 
