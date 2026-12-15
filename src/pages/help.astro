@@ -4,6 +4,7 @@ import { config } from "../lib/config";
 import { canConvert } from "../lib/convert";
 import { strings } from "../lib/i18n";
 import { kindleReady } from "../lib/kindle";
+import pkg from "../../package.json";
 
 const t = strings(Astro.request.headers.get("accept-language"));
 const calibre = await canConvert();
@@ -75,5 +76,7 @@ Astro.response.headers.set("Vary", "Accept-Language");
       </ol>
       <p>{t.kindleGmail}</p>
     </section>
+
+    <p class="version">{t.version.replace("{version}", pkg.version)}</p>
   </main>
 </Base>

@@ -2,21 +2,33 @@
 
 ## Unreleased
 
-- Bookcase with invented spines and covers, search and sorting.
-- Download, conversion to AZW3, MOBI, PDF, DOCX and TXT, and Send to Kindle.
-- Uploads by drag and drop.
-- Docker image and optional password.
-- Landing page in English and Spanish, with a bindery to try your own titles.
-- A book now leaves the shelf completely before it turns, so its cover no longer passes through the next book.
-- Clicking a book opens it instead of a dialog box: the cover swings open onto two pages, with the details on the left and downloads, Kindle and formats on the right. A single page on phones.
-- Estimated reading time for every book.
-- Uploads in PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT or TXT are converted to epub with calibre.
-- `install.sh` sets Anaquel up with Docker in one go: it asks a few questions, writes `.env` and starts it.
-- A help page (the **?** button) shows whether conversions and Send to Kindle are on and how to turn them on. Their buttons now always show, greyed out with a link when they are off.
-- calibre is found where the macOS and Windows installers put it, and within 30 seconds of installing it, without a restart.
-- `ANAQUEL_PORT` picks the port with Docker Compose.
-- Icons everywhere: `favicon.ico`, PNG and maskable icons, an Apple touch icon and a web manifest, for the app and the landing page (`npm run icons`).
-- Landing page SEO: Twitter card and fuller Open Graph tags, schema.org data, `sitemap.xml` and `robots.txt`.
-- Landing page for AI agents: `llms.txt`, and each page as Markdown (`/index.md`, `/es/index.md`).
-- The landing page installs with `./install.sh`, in three lines.
-- "Made by Iago Porto" on the landing page links to iagoporto.com.
+## 0.1.0 (2026-12-15)
+
+The first release.
+
+### The bookcase
+
+- Every epub gets an invented spine and cover, worked out from its title and author, so a book looks the same everywhere. Thickness follows the book's length, and spines read the way they do in the book's language.
+- Point at a book and it slides off the shelf to show its cover. Click it and the cover swings open onto two pages: details, reading time and blurb on the left; downloads, Kindle and formats on the right. Phones get a single page.
+- Search by title or author, and sort by author, title, date added or colour.
+
+### Library work
+
+- Download the epub, or convert it to AZW3, MOBI, PDF, DOCX or TXT with calibre.
+- Send to Kindle by email, to as many Kindles as you set up.
+- Add books by drag and drop or straight into the folder. PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT and TXT come in as epubs.
+- No database: the folder of epubs is the library, and Anaquel never changes your files.
+- English and Spanish, following the browser.
+
+### Running it
+
+- Docker image with calibre inside, for amd64 and arm64.
+- `install.sh` sets it up in one go: it asks a few questions, writes `.env` and starts it.
+- A help page (the **?** button) shows whether conversions and Send to Kindle are on, and how to turn them on. Their buttons stay visible, greyed out, until they are.
+- Optional password, and `ANAQUEL_PORT` to pick the port.
+- Icons and a web manifest, so it can sit on a phone's home screen.
+
+### Landing page
+
+- A static site in English and Spanish that runs the real bookcase, with a bindery to try your own titles.
+- Open Graph and Twitter cards, schema.org data, `sitemap.xml` and `robots.txt`, plus `llms.txt` and each page as Markdown for AI agents.
