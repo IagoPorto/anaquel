@@ -212,7 +212,8 @@ label.add {
   width: calc(var(--w) * var(--u));
   height: var(--row);
   padding-top: calc(var(--row) - var(--board) - var(--h) * var(--u));
-  transition: z-index 0s 0.3s;
+  /* Stays in front until its book is back in place. */
+  transition: z-index 0s 0.55s;
 }
 
 .slot:hover,
@@ -253,17 +254,18 @@ label.add {
   height: calc(var(--h) * var(--u));
   transform-style: preserve-3d;
   transform-origin: 0 50%;
+  /* Going back: turn round first, then slide in, so the cover never sweeps through a neighbour. */
   transition:
-    translate 0.28s cubic-bezier(0.3, 0.7, 0.3, 1),
-    rotate 0.34s cubic-bezier(0.3, 0.7, 0.3, 1);
+    translate 0.22s cubic-bezier(0.3, 0.7, 0.3, 1) 0.28s,
+    rotate 0.28s cubic-bezier(0.3, 0.7, 0.3, 1);
 }
 
-/* Out of the shelf first, then round to show the cover. */
+/* Out of the shelf by the whole depth of the book, then round to show the cover. */
 .slot:hover .volume,
 .book:focus-visible .volume {
-  translate: var(--shift, 0px) -10px 90px;
+  translate: var(--shift, 0px) -10px calc(var(--h) * var(--u) * 0.66 + 16px);
   rotate: y -66deg;
-  transition-delay: 0s, 0.09s;
+  transition-delay: 0s, 0.19s;
 }
 
 .slot:last-child:not(:first-child):hover .book,
