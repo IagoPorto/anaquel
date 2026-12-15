@@ -8,6 +8,7 @@ interface BookData {
   surname: string;
   description: string;
   facts: string[];
+  reading: string;
   color: number;
   added: number;
 }
@@ -48,8 +49,7 @@ function arrange() {
 
 search.addEventListener("input", arrange);
 sort.addEventListener("change", () => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (document.startViewTransition && !still) document.startViewTransition(arrange);
+  if (document.startViewTransition && !still()) document.startViewTransition(arrange);
   else arrange();
 });
 
@@ -64,20 +64,28 @@ function say(message: string, kind: "busy" | "ok" | "error" | "" = "") {
   status.dataset.kind = kind;
 }
 
+const tome = $("tome");
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let closing = 0;
+
 shelves.addEventListener("click", (event) => {
   const slot = (event.target as Element).closest<HTMLElement>(".slot");
   const data = slot && bySlot.get(slot);
   if (!slot || !data) return;
   current = data;
+  clearTimeout(closing);
 
-  const volume = slot.querySelector(".volume")!.cloneNode(true) as HTMLElement;
-  const holder = $("detail-cover");
-  holder.style.cssText = slot.style.cssText;
-  holder.replaceChildren(volume);
+  // The front board wears the same cover as the book on the shelf.
+  const volume = slot.querySelector<HTMLElement>(".volume")!;
+  const front = $("board-front");
+  front.className = `board-front ${[...volume.classList].filter((c) => c !== "volume").join(" ")}`;
+  front.replaceChildren(volume.querySelector(".cover")!.cloneNode(true));
+  tome.style.cssText = slot.style.cssText;
 
   $("detail-title").textContent = data.title;
   $("detail-author").textContent = data.author;
   $("detail-facts").textContent = data.facts.join(" · ");
+  $("detail-reading").textContent = data.reading;
   $("detail-description").replaceChildren(
     ...data.description.split(/\n+/).filter(Boolean).map((line) => {
       const p = document.createElement("p");
@@ -85,14 +93,31 @@ shelves.addEventListener("click", (event) => {
       return p;
     }),
   );
+  $("detail-description").scrollTop = 0;
   $<HTMLAnchorElement>("download").href = `/api/books/${data.id}/download`;
   say("");
+
+  tome.classList.remove("open");
   dialog.showModal();
+  // Let the closed book land first, then open it.
+  void tome.offsetWidth;
+  requestAnimationFrame(() => tome.classList.add("open"));
 });
 
-$("close").addEventListener("click", () => dialog.close());
+/** Closes the book, then the dialog once the cover is shut. */
+function shut() {
+  if (!dialog.open || !tome.classList.contains("open")) return;
+  tome.classList.remove("open");
+  closing = window.setTimeout(() => dialog.close(), still() ? 0 : 760);
+}
+
+$("close").addEventListener("click", shut);
+dialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  shut();
+});
 dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
+  if (event.target === dialog) shut();
 });
 
 async function post(url: string, body: unknown) {
@@ -148,26 +173,51 @@ const toast = $("toast");
 const drop = $("drop");
 const upload = $<HTMLInputElement>("upload");
 
+const sources = (upload.dataset.sources ?? "").split(" ").filter(Boolean);
+const accepted = new Intl.ListFormat(t.lang, { type: "disjunction" }).format(
+  ["epub", ...sources].map((s) => s.toUpperCase()),
+);
+const UPLOAD_ERRORS: Record<string, keyof Strings> = {
+  "too-large": "uploadTooLarge",
+  "not-epub": "uploadNotEpub",
+  unreadable: "uploadUnreadable",
+  "no-converter": "uploadNoConverter",
+  unsupported: "uploadUnsupported",
+};
+
 async function add(files: File[]) {
   if (!files.length) return;
   toast.hidden = false;
   toast.textContent = t.adding;
   const errors: string[] = [];
   for (const file of files) {
-    const name = (message: string) => message.replace("{name}", file.name);
-    if (!/\.epub$/i.test(file.name)) {
-      errors.push(name(t.uploadNotEpub));
+    const name = (message: string) => message.replace("{name}", file.name).replace("{formats}", accepted);
+    const ext = /\.([^.]+)$/.exec(file.name)?.[1]?.toLowerCase() ?? "";
+    if (ext !== "epub" && !sources.includes(ext)) {
+      errors.push(name(t.uploadUnsupported));
       continue;
     }
     try {
-      const response = await fetch("/api/books", {
-        method: "POST",
-        headers: { "Content-Type": "application/epub+zip" },
-        body: file,
-      });
-      if (response.status === 413) errors.push(name(t.uploadTooLarge));
-      else if (response.status === 422) errors.push(name(t.uploadNotEpub));
-      else if (!response.ok) errors.push(name(t.uploadFailed));
+      let response: Response;
+      if (ext === "epub") {
+        response = await fetch("/api/books", {
+          method: "POST",
+          headers: { "Content-Type": "application/epub+zip" },
+          body: file,
+        });
+      } else {
+        toast.textContent = name(t.convertingUpload);
+        const query = new URLSearchParams({ from: ext, name: file.name });
+        response = await fetch(`/api/books?${query}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: file,
+        });
+      }
+      if (!response.ok) {
+        const { error } = await response.json().catch(() => ({ error: "" }));
+        errors.push(name(t[UPLOAD_ERRORS[error] ?? "uploadFailed"] as string));
+      }
     } catch {
       errors.push(t.offline);
     }

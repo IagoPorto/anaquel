@@ -19,9 +19,10 @@ A self-hosted library where every book has a spine. Hover over one and it slides
 
 - **Invents a binding for every book.** Colours, typeface, spine and cover art come from the title and author, so a book looks the same every time and on every server.
 - **Follows how real books look.** Thickness comes from the book's length. English spines read top to bottom; Spanish, French and Italian ones read bottom to top.
+- **Opens the book.** Click it and the cover swings open: the details and blurb are on the left page, and what you can do with the book is on the right.
 - **Downloads** the epub, or converts it to AZW3, MOBI, PDF, DOCX or TXT.
 - **Sends to Kindle** by email, to as many Kindles as you set up.
-- **Takes new books** by drag and drop, or straight from the folder.
+- **Takes new books** by drag and drop, or straight from the folder. PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT and TXT files are converted to epub on the way in.
 - **Searches and sorts** by author, title, date added or colour.
 - **Speaks** Spanish and English, following your browser.
 
