@@ -5,8 +5,7 @@ export const author = "Iago Porto";
 
 export const commands = `git clone ${repo}.git
 cd anaquel
-cp .env.example .env && mkdir -p library
-docker compose up -d --build`;
+./install.sh`;
 
 export const pagePath = (t: Copy) => (t.lang === "en" ? "/" : "/es/");
 
