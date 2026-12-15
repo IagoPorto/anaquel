@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import { config } from "../lib/config";
+import { canConvert } from "../lib/convert";
+import { strings } from "../lib/i18n";
+import { kindleReady } from "../lib/kindle";
+
+const t = strings(Astro.request.headers.get("accept-language"));
+const calibre = await canConvert();
+const kindle = kindleReady();
+const names = new Intl.ListFormat(t.lang).format(config.kindles.map((k) => k.name));
+
+const installs = [
+  ["macOS", "brew install --cask calibre"],
+  ["Debian, Ubuntu", "sudo apt install calibre"],
+  ["Windows", "winget install calibre.calibre"],
+];
+
+Astro.response.headers.set("Cache-Control", "private, no-cache");
+Astro.response.headers.set("Vary", "Accept-Language");
+---
+
+<Base lang={t.lang}>
+  <header class="cornice">
+    <h1><a href="/">Anaquel</a></h1>
+    <a class="back" href="/">← {t.back}</a>
+  </header>
+
+  <main class="help">
+    <h2>{t.helpTitle}</h2>
+    <p class="help-intro">{t.helpIntro}</p>
+
+    <section id="calibre">
+      <h3>
+        {t.calibreTitle}
+        <span class:list={["state", { on: calibre }]}>{calibre ? t.ready : t.notReady}</span>
+      </h3>
+      <p>{t.calibreText}</p>
+      <p>{t.calibreDocker}</p>
+      <p>{t.calibreOwn}</p>
+      <dl class="installs">
+        {
+          installs.map(([system, command]) => (
+            <>
+              <dt>{system}</dt>
+              <dd>
+                <code>{command}</code>
+              </dd>
+            </>
+          ))
+        }
+      </dl>
+      <p>
+        <a href="https://calibre-ebook.com/download" rel="noopener noreferrer">{t.calibreDownload}</a>.{" "}
+        {t.calibreDone}
+      </p>
+    </section>
+
+    <section id="kindle">
+      <h3>
+        {t.kindleTitle}
+        <span class:list={["state", { on: kindle }]}>{kindle ? t.ready : t.notReady}</span>
+      </h3>
+      {kindle && <p>{t.kindleReadyFor.replace("{names}", names)}</p>}
+      <p>{t.kindleText}</p>
+      <ol>
+        {
+          t.kindleSteps.map((step, i) => (
+            <li>
+              {step}
+              {i === 2 && <pre>{t.kindleEnv}</pre>}
+            </li>
+          ))
+        }
+      </ol>
+      <p>{t.kindleGmail}</p>
+    </section>
+  </main>
+</Base>

@@ -29,15 +29,46 @@ export type Source = (typeof SOURCES)[number];
 
 export const isSource = (v: unknown): v is Source => SOURCES.includes(v as Source);
 
-let available: Promise<boolean> | null = null;
+/** Where calibre puts ebook-convert when it is not on the PATH. */
+const CANDIDATES = [
+  "ebook-convert",
+  "/Applications/calibre.app/Contents/MacOS/ebook-convert",
+  "C:\\Program Files\\Calibre2\\ebook-convert.exe",
+];
 
-/** Conversion needs calibre's command line tool. The Docker image ships it. */
-export function canConvert(): Promise<boolean> {
-  available ??= run("ebook-convert", ["--version"], { timeout: 20_000 }).then(
-    () => true,
-    () => false,
-  );
-  return available;
+const limits = { timeout: 5 * 60_000, maxBuffer: 20 * 1024 * 1024 };
+
+let found: string | null = null;
+let lookup: Promise<string | null> | null = null;
+let lookedAt = 0;
+
+/** Finds calibre's ebook-convert. A miss is retried after 30 s, so installing calibre needs no restart. */
+function converter(): Promise<string | null> {
+  if (found) return Promise.resolve(found);
+  if (lookup && Date.now() - lookedAt < 30_000) return lookup;
+  lookedAt = Date.now();
+  lookup = (async () => {
+    for (const command of CANDIDATES) {
+      const ok = await run(command, ["--version"], { timeout: 20_000 }).then(
+        () => true,
+        () => false,
+      );
+      if (ok) return (found = command);
+    }
+    return null;
+  })();
+  return lookup;
+}
+
+/** Conversion needs calibre. The Docker image ships it. */
+export async function canConvert(): Promise<boolean> {
+  return (await converter()) !== null;
+}
+
+async function ebookConvert(args: string[]) {
+  const command = await converter();
+  if (!command) throw new Error("calibre is not installed");
+  return run(command, args, limits);
 }
 
 const pending = new Map<string, Promise<string>>();
@@ -50,13 +81,11 @@ function serial<T>(job: () => Promise<T>): Promise<T> {
   return next;
 }
 
-const limits = { timeout: 5 * 60_000, maxBuffer: 20 * 1024 * 1024 };
-
 /** Turns an uploaded file into an epub at `output`. */
 export async function toEpub(input: string, output: string, from: Source): Promise<void> {
   // Plain text only: Markdown and Textile can reference images by path.
   const options = from === "txt" ? ["--formatting-type", "plain"] : [];
-  await serial(() => run("ebook-convert", [input, output, ...options], limits));
+  await serial(() => ebookConvert([input, output, ...options]));
 }
 
 /** Converts a book, or returns the cached result. One conversion runs at a time. */
@@ -74,7 +103,7 @@ export async function convert(book: Book, format: Format): Promise<string> {
     // calibre picks the output format from the extension, so keep it last.
     const tmp = path.join(dir, `.tmp-${path.basename(out)}`);
     try {
-      await run("ebook-convert", [bookPath(book), tmp], limits);
+      await ebookConvert([bookPath(book), tmp]);
       await fs.rename(tmp, out);
       return out;
     } finally {

@@ -134,9 +134,11 @@ async function act(button: HTMLButtonElement, busy: string, job: (book: BookData
   if (!current) return;
   const book = current;
   button.disabled = true;
+  button.ariaBusy = "true";
   say(busy, "busy");
   const [message, kind] = await job(book).catch((): [string, "error"] => [t.offline, "error"]);
   button.disabled = false;
+  button.ariaBusy = null;
   if (current === book) say(message, kind);
 }
 
