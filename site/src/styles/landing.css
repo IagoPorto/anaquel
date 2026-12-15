@@ -202,7 +202,8 @@ html {
 }
 
 .closed,
-.open {
+.hero-books .open,
+.display .open {
   perspective: 1600px;
 }
 
@@ -213,8 +214,82 @@ html {
   justify-content: flex-end;
 }
 
-.open .volume {
+.hero-books .open .volume,
+.display .open .volume {
   rotate: y -60deg;
+}
+
+/* --- The open book: the app's own, shown as a sample --- */
+
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: calc(var(--board) + clamp(2.5rem, 5vw, 4rem));
+}
+
+.demo-text p {
+  margin-top: 0.8rem;
+  font-size: 1.1rem;
+  color: #cfdccb;
+}
+
+.demo-text .cta {
+  margin-top: 1.4rem;
+}
+
+.demo-text .demo-note {
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.demo-stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.demo .tome {
+  --page-h: min(31rem, calc((100vw - 33rem) / 1.32));
+  color: var(--text);
+  animation: none;
+}
+
+/* The cover is the shelf book's own, laid flat on the board. */
+.demo .board-front .volume {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: flat;
+}
+
+.demo .board-front .spine {
+  display: none;
+}
+
+.demo .verso h3 {
+  font: 400 1.6rem/1.15 "Young Serif", serif;
+  text-wrap: balance;
+}
+
+.demo .page {
+  padding: 2rem 1.8rem 1.4rem;
+}
+
+.demo .format {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid #20261f40;
+  border-radius: 4px;
+}
+
+.demo .off {
+  margin-top: 0.7rem;
 }
 
 /* --- Paper --- */
@@ -271,6 +346,21 @@ figcaption {
   padding-top: 0;
 }
 
+.paper .credits {
+  padding-top: 0;
+}
+
+.credits dt a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-color: #20261f55;
+}
+
+.credits dt a:hover {
+  text-decoration-color: currentColor;
+}
+
+.credits dl,
 .rest dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
@@ -278,6 +368,7 @@ figcaption {
   margin-top: 2.2rem;
 }
 
+.credits dt,
 .rest dt {
   font: 500 1.35rem/1.3 "Jost Variable", sans-serif;
 }
@@ -356,8 +447,12 @@ footer a:hover {
 }
 
 @media (max-width: 1000px) {
+  .demo .tome {
+    --page-h: min(31rem, calc((100vw - 3rem) / 1.32));
+  }
   .hero,
-  .bindery {
+  .bindery,
+  .demo {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-text,
@@ -366,6 +461,13 @@ footer a:hover {
   }
   .display {
     --u: 1.2px;
+  }
+}
+
+/* Phones show the book as one page, like the app does, so there is nothing to open. */
+@media (max-width: 720px) {
+  #demo-toggle {
+    display: none;
   }
 }
 

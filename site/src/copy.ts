@@ -23,9 +23,34 @@ const en = {
   thickText: "The width of a spine comes from how much text the epub holds. You can spot the bricks from across the room.",
   turn: "Spines follow their language",
   turnText: "English titles read from top to bottom. Spanish, French and Italian ones climb up, as printers there do it.",
+  openTitle: "Open it",
+  openText:
+    "Click a book and its cover swings open. The left page tells you what it is about; on the right you download it, convert it or send it to your Kindle.",
+  demoNote: "This one is only a sample: on your server, these buttons download, convert and send for real.",
+  demoOpen: "Open the book",
+  demoClose: "Close the book",
+  sampleBlurb:
+    "A gentleman from La Mancha reads so many tales of chivalry that he decides to become a knight errant himself. With an old horse, a farmer for a squire and a lady he has never met, he sets out to right the wrongs of the world.",
+  creditsTitle: "Built on free software",
+  creditsText: "Anaquel is MIT-licensed, and a lot of the work is done by these projects:",
+  credits: [
+    [
+      "calibre",
+      "https://calibre-ebook.com",
+      "Does every format conversion. It is Kovid Goyal's free ebook manager, under GPL v3. Anaquel runs it as a separate program, and the Docker image installs it from Debian.",
+    ],
+    ["Astro", "https://astro.build", "Builds the pages and runs the server. MIT."],
+    ["fflate and fast-xml-parser", "https://github.com/101arrowz/fflate", "Open the epubs and read their metadata. MIT."],
+    ["Nodemailer", "https://nodemailer.com", "Sends the books to Kindle. MIT-0."],
+    [
+      "Young Serif, Jost, Alegreya, Bodoni Moda and Barlow Condensed",
+      "https://fontsource.org",
+      "The typefaces, on the page and on the spines, through Fontsource. SIL Open Font License.",
+    ],
+  ],
   restTitle: "And it does the library work",
   rest: [
-    ["Converts", "From epub to AZW3, MOBI, PDF, DOCX or TXT, with calibre inside."],
+    ["Converts", "From epub to AZW3, MOBI, PDF, DOCX or TXT. calibre does it, and it comes in the Docker image."],
     ["Sends to Kindle", "One click and the book goes by email, to as many Kindles as there are at home."],
     ["Takes books in", "Drag epubs onto the page, or copy them into the folder. PDF, MOBI or DOCX? They come in as epubs."],
     ["Finds them", "Search by title or author. Sort by author, title, date or, why not, colour."],
@@ -70,9 +95,34 @@ const es: Copy = {
   thickText: "El ancho del lomo sale de cuánto texto tiene el epub. Los tochos se ven desde la otra punta del salón.",
   turn: "Cada idioma, su lomo",
   turnText: "Los títulos en español, francés o italiano se leen de abajo arriba. Los ingleses bajan, como hacen allí las imprentas.",
+  openTitle: "Ábrelo",
+  openText:
+    "Pulsa un libro y se abre la tapa. La página izquierda te cuenta de qué va; en la derecha lo descargas, lo conviertes o lo mandas a tu Kindle.",
+  demoNote: "Este es solo de muestra: en tu servidor, estos botones descargan, convierten y envían de verdad.",
+  demoOpen: "Abrir el libro",
+  demoClose: "Cerrar el libro",
+  sampleBlurb:
+    "Un hidalgo de la Mancha lee tantos libros de caballerías que decide hacerse caballero andante. Con un rocín viejo, un labrador por escudero y una dama a la que nunca ha visto, sale a deshacer los entuertos del mundo.",
+  creditsTitle: "Hecho con software libre",
+  creditsText: "Anaquel tiene licencia MIT, y buena parte del trabajo lo hacen estos proyectos:",
+  credits: [
+    [
+      "calibre",
+      "https://calibre-ebook.com",
+      "Hace todas las conversiones de formato. Es el gestor de ebooks libre de Kovid Goyal, con licencia GPL v3. Anaquel lo ejecuta como un programa aparte, y la imagen Docker lo instala desde Debian.",
+    ],
+    ["Astro", "https://astro.build", "Construye las páginas y hace de servidor. MIT."],
+    ["fflate y fast-xml-parser", "https://github.com/101arrowz/fflate", "Abren los epubs y leen sus datos. MIT."],
+    ["Nodemailer", "https://nodemailer.com", "Envía los libros al Kindle. MIT-0."],
+    [
+      "Young Serif, Jost, Alegreya, Bodoni Moda y Barlow Condensed",
+      "https://fontsource.org",
+      "Las tipografías, en la página y en los lomos, a través de Fontsource. SIL Open Font License.",
+    ],
+  ],
   restTitle: "Y hace el trabajo de una biblioteca",
   rest: [
-    ["Convierte", "De epub a AZW3, MOBI, PDF, DOCX o TXT, con calibre incluido."],
+    ["Convierte", "De epub a AZW3, MOBI, PDF, DOCX o TXT. Lo hace calibre, que viene en la imagen Docker."],
     ["Envía al Kindle", "Un clic y el libro sale por correo, a todos los Kindles que haya en casa."],
     ["Recibe libros", "Arrastra epubs a la página o cópialos en la carpeta. ¿PDF, MOBI o DOCX? Entran convertidos a epub."],
     ["Los encuentra", "Busca por título o autor. Ordena por autor, título, fecha o, por qué no, color."],

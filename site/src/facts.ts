@@ -47,6 +47,12 @@ ${commands}
 
 ${t.installAfter} ${t.guide}: ${repo}#readme
 
+## ${t.creditsTitle}
+
+${t.creditsText}
+
+${t.credits.map(([name, href, text]) => `- **[${name}](${href}).** ${text}`).join("\n")}
+
 ---
 
 ${t.foot} ${t.by.replace("{author}", `[${author}](${authorUrl})`)}

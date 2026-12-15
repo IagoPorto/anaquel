@@ -9,6 +9,7 @@ import "../styles/landing.css";
 import { classics } from "../../../scripts/classics.mjs";
 import Volume from "../../../src/components/Volume.astro";
 import { designBook, designVars } from "../../../src/lib/design";
+import { strings } from "../../../src/lib/i18n";
 import { surname } from "../../../src/lib/text";
 import { copy } from "../copy";
 import { author, authorUrl, commands, pagePath, repo, structuredData } from "../facts";
@@ -37,6 +38,14 @@ const open = designBook({
   pages: openPages,
 });
 const shelf = classics.filter((b) => b[0] !== openTitle && !heroTitles.includes(b[0])).slice(0, 27);
+
+// The app's own words for the open book, in the page's language.
+const app = strings(t.lang);
+const openYear = find(openTitle)[4];
+const openHours = Math.round((openPages * 1.2) / 60);
+const openFacts = [String(openYear), app.pages.replace("{n}", String(openPages))].join(" · ");
+const openReading = app.hours.replace("{n}", String(openHours));
+const sourceList = new Intl.ListFormat(t.lang, { type: "disjunction" }).format(["PDF", "MOBI", "DOCX"]);
 
 const sampleSurname = surname(t.sampleAuthor);
 const sample = designBook({
@@ -146,6 +155,48 @@ const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c
             <div class="open"><Volume design={sample} author={t.sampleAuthor} surname={sampleSurname} /></div>
           </div>
         </section>
+        <section class="demo compartment" aria-labelledby="demo-title">
+          <div class="demo-text">
+            <h2 id="demo-title">{t.openTitle}</h2>
+            <p>{t.openText}</p>
+            <button class="cta quiet" type="button" id="demo-toggle" data-open={t.demoOpen} data-close={t.demoClose}>
+              {t.demoClose}
+            </button>
+            <p class="demo-note">{t.demoNote}</p>
+          </div>
+          <div class="demo-stage">
+            <!-- The app's open book, with the same markup and styles, but inert: a picture of it. -->
+            <div class="tome open" id="demo-tome" style={designVars(open)} inert>
+              <div class="board">
+                <div class="board-front"><Volume design={open} author={openAuthor} surname={openSurname} /></div>
+                <div class="board-back">
+                  <div class="page verso">
+                    <h3>{openTitle}</h3>
+                    <p class="detail-author">{openAuthor}</p>
+                    <p class="detail-facts">{openFacts}</p>
+                    <p class="detail-reading">{openReading}</p>
+                    <div class="detail-description"><p>{t.sampleBlurb}</p></div>
+                    <span class="fleuron" aria-hidden="true">❦</span>
+                  </div>
+                </div>
+              </div>
+              <div class="page recto">
+                <h4 class="page-head">{app.getIt}</h4>
+                <div class="actions">
+                  <span class="action primary">{app.download}</span>
+                  <span class="action">{app.sendToKindle}</span>
+                </div>
+                <div class="formats">
+                  <h4 class="page-head">{app.convert}</h4>
+                  {["AZW3", "MOBI", "PDF", "DOCX", "TXT"].map((f) => <span class="format">{f}</span>)}
+                </div>
+                <p class="off">{app.byCalibre}</p>
+                <p class="page-note">{app.otherSources.replace("{formats}", sourceList)}</p>
+                <span class="fleuron" aria-hidden="true">❦</span>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <div class="paper">
@@ -183,6 +234,19 @@ const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c
             {t.rest.map(([name, text]) => (
               <div>
                 <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section class="credits">
+          <h2>{t.creditsTitle}</h2>
+          <p>{t.creditsText}</p>
+          <dl>
+            {t.credits.map(([name, href, text]) => (
+              <div>
+                <dt><a href={href}>{name}</a></dt>
                 <dd>{text}</dd>
               </div>
             ))}

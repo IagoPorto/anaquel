@@ -30,5 +30,6 @@ The first release.
 
 ### Landing page
 
-- A static site in English and Spanish that runs the real bookcase, with a bindery to try your own titles.
+- A static site in English and Spanish that runs the real bookcase, with a bindery to try your own titles and a sample of the open book.
+- Says plainly what Anaquel is built on: calibre does the conversions, and the page and README credit it and the other projects, with their licenses.
 - Open Graph and Twitter cards, schema.org data, `sitemap.xml` and `robots.txt`, plus `llms.txt` and each page as Markdown for AI agents.

@@ -82,3 +82,33 @@ copy.addEventListener("click", async () => {
     getSelection()?.selectAllChildren($("commands"));
   }
 });
+
+// --- The open book: opens when it comes into view, and on demand ---
+
+const tome = $("demo-tome");
+const toggle = $<HTMLButtonElement>("demo-toggle");
+const relabel = () => {
+  toggle.textContent = tome.classList.contains("open") ? toggle.dataset.close! : toggle.dataset.open!;
+};
+toggle.addEventListener("click", () => {
+  tome.classList.toggle("open");
+  relabel();
+});
+
+// It starts open, so it shows without JavaScript. With it, it waits to be seen.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  tome.classList.remove("open");
+  relabel();
+  const seen = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting) return;
+      seen.disconnect();
+      setTimeout(() => {
+        tome.classList.add("open");
+        relabel();
+      }, 350);
+    },
+    { threshold: 0.6 },
+  );
+  seen.observe(tome);
+}
