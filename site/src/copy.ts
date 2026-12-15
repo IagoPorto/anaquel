@@ -40,7 +40,7 @@ const en = {
   copied: "Copied",
   guide: "Full guide, Kindle setup included",
   foot: "Anaquel is Spanish for a single shelf in a bookcase.",
-  by: "Made by Iago Porto. MIT licence.",
+  by: "Made by {author}. MIT licence.",
 };
 
 export type Copy = typeof en;
@@ -87,7 +87,7 @@ const es: Copy = {
   copied: "Copiado",
   guide: "Guía completa, con la configuración del Kindle",
   foot: "Un anaquel es cada uno de los estantes de una librería.",
-  by: "Hecho por Iago Porto. Licencia MIT.",
+  by: "Hecho por {author}. Licencia MIT.",
 };
 
 export const copy = { en, es };

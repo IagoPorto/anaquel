@@ -19,3 +19,4 @@
 - Landing page SEO: Twitter card and fuller Open Graph tags, schema.org data, `sitemap.xml` and `robots.txt`.
 - Landing page for AI agents: `llms.txt`, and each page as Markdown (`/index.md`, `/es/index.md`).
 - The landing page installs with `./install.sh`, in three lines.
+- "Made by Iago Porto" on the landing page links to iagoporto.com.

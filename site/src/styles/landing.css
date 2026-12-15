@@ -339,6 +339,16 @@ footer {
   color: #cfdccb;
 }
 
+footer a {
+  color: var(--cream);
+  text-underline-offset: 0.25em;
+  text-decoration-color: #ffffff5c;
+}
+
+footer a:hover {
+  text-decoration-color: currentColor;
+}
+
 @media (max-width: 1240px) {
   .hero .stack .slot:nth-child(-n + 3) {
     display: none;
