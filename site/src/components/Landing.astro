@@ -11,7 +11,7 @@ import Volume from "../../../src/components/Volume.astro";
 import { designBook, designVars } from "../../../src/lib/design";
 import { surname } from "../../../src/lib/text";
 import { copy } from "../copy";
-import { author, commands, pagePath, repo, structuredData } from "../facts";
+import { author, authorUrl, commands, pagePath, repo, structuredData } from "../facts";
 import ShelfBook from "./ShelfBook.astro";
 
 interface Props {
@@ -49,6 +49,7 @@ const sample = designBook({
 
 const url = (path: string) => new URL(path, Astro.site).href;
 const self = pagePath(t);
+const [byBefore, byAfter] = t.by.split("{author}");
 const imageAlt =
   t.lang === "en"
     ? "Anaquel's bookcase: invented spines on a shelf, and Don Quijote pulled out to show its cover."
@@ -65,6 +66,7 @@ const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <meta name="author" content={author} />
+    <link rel="author" href={authorUrl} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#24463c" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -203,7 +205,7 @@ const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c
 
     <footer>
       <p>{t.foot}</p>
-      <p>{t.by}</p>
+      <p>{byBefore}<a href={authorUrl}>{author}</a>{byAfter}</p>
     </footer>
     <script>
       import "../scripts/landing";

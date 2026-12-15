@@ -32,14 +32,15 @@ const en = {
     ["Keeps it simple", "No database. Your folder of epubs is the library, and Anaquel never changes your files."],
     ["Stays yours", "Free, open source and on your own server. No accounts, no tracking."],
   ],
-  installTitle: "On your server in four lines",
-  installText: "You need Docker. The first build takes a few minutes, because it brings calibre along.",
-  installAfter: "Then open port 4321 on your server.",
+  installTitle: "On your server in three lines",
+  installText:
+    "You need Docker. The installer asks where your epubs are, an optional password and, if you like, your Kindle. The first build takes a few minutes, because it brings calibre along.",
+  installAfter: "When it is done, it tells you the address to open. To update, run git pull and ./install.sh again.",
   copy: "Copy",
   copied: "Copied",
   guide: "Full guide, Kindle setup included",
   foot: "Anaquel is Spanish for a single shelf in a bookcase.",
-  by: "Made by Iago Porto. MIT licence.",
+  by: "Made by {author}. MIT licence.",
 };
 
 export type Copy = typeof en;
@@ -78,14 +79,15 @@ const es: Copy = {
     ["Es sencillo", "Sin base de datos. Tu carpeta de epubs es la biblioteca, y Anaquel nunca cambia tus archivos."],
     ["Es tuyo", "Gratis, de código abierto y en tu servidor. Sin cuentas ni rastreo."],
   ],
-  installTitle: "En tu servidor con cuatro líneas",
-  installText: "Necesitas Docker. La primera vez tarda unos minutos, porque se trae calibre.",
-  installAfter: "Después, abre el puerto 4321 de tu servidor.",
+  installTitle: "En tu servidor con tres líneas",
+  installText:
+    "Necesitas Docker. El instalador te pregunta dónde están tus epubs, una contraseña opcional y, si quieres, tu Kindle. La primera vez tarda unos minutos, porque se trae calibre.",
+  installAfter: "Al terminar te dice la dirección que tienes que abrir. Para actualizar, git pull y otra vez ./install.sh.",
   copy: "Copiar",
   copied: "Copiado",
   guide: "Guía completa, con la configuración del Kindle",
   foot: "Un anaquel es cada uno de los estantes de una librería.",
-  by: "Hecho por Iago Porto. Licencia MIT.",
+  by: "Hecho por {author}. Licencia MIT.",
 };
 
 export const copy = { en, es };

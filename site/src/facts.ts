@@ -2,11 +2,11 @@ import { copy, type Copy } from "./copy";
 
 export const repo = "https://github.com/IagoPorto/anaquel";
 export const author = "Iago Porto";
+export const authorUrl = "https://iagoporto.com";
 
 export const commands = `git clone ${repo}.git
 cd anaquel
-cp .env.example .env && mkdir -p library
-docker compose up -d --build`;
+./install.sh`;
 
 export const pagePath = (t: Copy) => (t.lang === "en" ? "/" : "/es/");
 
@@ -49,7 +49,7 @@ ${t.installAfter} ${t.guide}: ${repo}#readme
 
 ---
 
-${t.foot} ${t.by}
+${t.foot} ${t.by.replace("{author}", `[${author}](${authorUrl})`)}
 `;
 }
 
@@ -83,7 +83,7 @@ export function structuredData(t: Copy, site: URL) {
         image: url("/icon-512.png"),
         screenshot: url("/og.jpg"),
         featureList: t.rest.map(([title, text]) => `${title}: ${text}`),
-        author: { "@type": "Person", name: author },
+        author: { "@type": "Person", name: author, url: authorUrl, sameAs: ["https://github.com/IagoPorto"] },
         sameAs: [repo],
       },
     ],
