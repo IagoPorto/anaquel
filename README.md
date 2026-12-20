@@ -122,7 +122,7 @@ Found a security problem? Please report it privately through GitHub's *Report a 
 2. Copy your Kindle's address into `KINDLE_EMAILS`.
 3. Add your `SMTP_FROM` address to the approved senders on that same page. Amazon silently drops anything else.
 
-With Gmail, use `smtp.gmail.com`, port `587` and an [app password](https://myaccount.google.com/apppasswords). Amazon accepts up to 50 MB per email.
+With Gmail, use `smtp.gmail.com`, port `587` and an [app password](https://myaccount.google.com/apppasswords): 16 letters Google makes for one program, since it does not let other programs send with your account's password. It needs 2-Step Verification, works only for sending, and can be deleted at any time. It still opens the account's mail, so keep it only in `.env`; a Gmail account just for sending books is the calmest choice. The help page walks through it. Amazon accepts up to 50 MB per email.
 
 ## Develop
 

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+
+- The book count says "1 book", not "1 books", when a search leaves a single book.
+- The password prompt's cancel page and the too-many-attempts page are in Spanish or English, following the browser.
+- The help page explains Gmail app passwords step by step: why Google asks for one, how to make it and how to keep it safe.
+
 ### Legal
 
 - The app and the landing page serve `/licenses.txt`, with the typefaces' SIL Open Font License and copyright notices, which the trimmed font files no longer carry, and Anaquel's MIT licence.

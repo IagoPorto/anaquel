@@ -2,6 +2,7 @@ import { defineMiddleware } from "astro:middleware";
 import { Attempts, isAuthorized } from "./lib/auth";
 import { config } from "./lib/config";
 import { isAllowedHost } from "./lib/hosts";
+import { strings } from "./lib/i18n";
 
 const headers: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
@@ -42,7 +43,8 @@ async function handle(context: Parameters<Parameters<typeof defineMiddleware>[0]
   } catch {
     // The adapter did not say who is asking: count them all together.
   }
-  if (attempts.blocked(address)) return text("Too many wrong passwords. Try again later.", 429, { "Retry-After": "900" });
+  const t = strings(request.headers.get("accept-language"));
+  if (attempts.blocked(address)) return text(t.tooManyAttempts, 429, { "Retry-After": "900" });
 
   const header = request.headers.get("authorization");
   if (isAuthorized(header, config.user, config.password)) {
@@ -51,7 +53,7 @@ async function handle(context: Parameters<Parameters<typeof defineMiddleware>[0]
   }
   // A browser's first request carries no password: only a wrong one counts.
   if (header) attempts.fail(address);
-  return text("Unauthorized", 401, { "WWW-Authenticate": 'Basic realm="Anaquel", charset="UTF-8"' });
+  return text(t.unauthorized, 401, { "WWW-Authenticate": 'Basic realm="Anaquel", charset="UTF-8"' });
 }
 
 export const onRequest = defineMiddleware(async (context, next) => {

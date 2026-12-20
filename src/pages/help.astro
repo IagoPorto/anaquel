@@ -74,7 +74,31 @@ Astro.response.headers.set("Vary", "Accept-Language");
           ))
         }
       </ol>
-      <p>{t.kindleGmail}</p>
+
+      <h4 id="gmail">{t.gmailTitle}</h4>
+      <p>{t.gmailWhy}</p>
+      <ol>
+        {
+          t.gmailSteps.map((step) => {
+            const [before, after] = step.split("{link}");
+            return (
+              <li>
+                {before}
+                {after !== undefined && (
+                  <>
+                    <a href="https://myaccount.google.com/apppasswords" rel="noopener noreferrer">
+                      myaccount.google.com/apppasswords
+                    </a>
+                    {after}
+                  </>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
+      <p>{t.gmailCare}</p>
+      <p>{t.gmailOther}</p>
     </section>
 
     <p class="version">
