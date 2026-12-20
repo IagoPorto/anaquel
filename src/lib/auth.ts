@@ -1,6 +1,9 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
-const digest = (s: string) => createHash("sha256").update(s).digest();
+// Only to give both sides the same length for timingSafeEqual: nothing is stored.
+// A random key per start means the digests are useless outside this process.
+const key = randomBytes(32);
+const digest = (s: string) => createHmac("sha256", key).update(s).digest();
 
 /** Checks an HTTP Basic header in constant time. With no password configured, everyone gets in. */
 export function isAuthorized(header: string | null, user: string, password: string): boolean {

@@ -29,6 +29,9 @@ it("finds the surname", () => {
 it("strips markup from descriptions", () => {
   expect(toPlainText("<p>One</p><p>Two &amp; <em>three</em></p>")).toBe("One\n\nTwo & three");
   expect(toPlainText("&lt;script&gt;alert(1)&lt;/script&gt;ok")).toBe("alert(1)ok");
+  // Removing tags once would leave "<script>" behind here.
+  expect(toPlainText("<scr<b>ipt>alert(1)</scr</b>ipt>ok")).not.toMatch(/</);
+  expect(toPlainText("a &lt; b")).toBe("a < b");
 });
 
 it("makes file names safe", () => {

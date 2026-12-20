@@ -1,10 +1,16 @@
 /** Turns an epub description (often HTML, sometimes double-escaped) into plain text. */
 export function toPlainText(input: string): string {
-  return input
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/<\s*(br|\/p|\/div|\/li)\b[^>]*>/gi, "\n")
-    .replace(/<[^>]*>/g, "")
+  return stripTags(decode(input));
+}
+
+/** Removes tags until none is left, so "<scr<b>ipt>" cannot turn back into "<script>". */
+function stripTags(text: string): string {
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/<\s*(br|\/p|\/div|\/li)\b[^>]*>/gi, "\n").replace(/<[^>]*>/g, "");
+  } while (text !== previous);
+  return text
     .replace(/&nbsp;/g, " ")
     .replace(/&quot;/g, '"')
     .replace(/&#0?39;|&apos;/g, "'")
@@ -12,6 +18,11 @@ export function toPlainText(input: string): string {
     .replace(/[ \t]+/g, " ")
     .replace(/\s*\n\s*/g, "\n\n")
     .trim();
+}
+
+/** Double-escaped descriptions carry their tags as &lt;p&gt;: bring them back so they get stripped. */
+function decode(input: string): string {
+  return input.replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 }
 
 /** "Thinking in Systems: A Primer (Spanish Edition)" -> { main, subtitle } for the binding. */
