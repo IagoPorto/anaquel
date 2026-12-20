@@ -73,6 +73,8 @@ const es = {
   kindleReadyFor: "Envía a: {names}.",
   back: "Volver a la estantería",
   version: "Anaquel {version}",
+  licenses: "Licencias",
+  trademark: "Kindle es una marca de Amazon. Anaquel no está afiliado a Amazon.",
 };
 
 const en: typeof es = {
@@ -150,6 +152,8 @@ const en: typeof es = {
   kindleReadyFor: "Sends to: {names}.",
   back: "Back to the bookcase",
   version: "Anaquel {version}",
+  licenses: "Licences",
+  trademark: "Kindle is a trademark of Amazon. Anaquel is not affiliated with Amazon.",
 };
 
 export type Strings = typeof es;

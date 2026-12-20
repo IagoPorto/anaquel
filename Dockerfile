@@ -12,10 +12,15 @@ FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d027
 RUN apt-get update \
   && apt-get install -y --no-install-recommends calibre-bin calibre fonts-liberation \
   && rm -rf /var/lib/apt/lists/*
+# Anaquel is MIT; the image also holds calibre (GPL v3) and other software: see NOTICE.
+LABEL org.opencontainers.image.licenses="MIT AND GPL-3.0-only AND LGPL-3.0-or-later" \
+  org.opencontainers.image.description="Anaquel, a self-hosted epub library. Includes calibre (GPL v3) and Debian packages under their own licences; see /usr/share/doc/anaquel/NOTICE."
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./
+COPY LICENSE NOTICE ./
+COPY NOTICE /usr/share/doc/anaquel/NOTICE
 COPY --from=build /app/scripts/seed.mjs /app/scripts/classics.mjs ./scripts/
 # /data is open so the container also works when PUID is not 1000.
 RUN mkdir -p /books /data && chown node:node /books && chmod 1777 /data

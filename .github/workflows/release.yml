@@ -36,6 +36,10 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=raw,value=latest
+          # The image holds calibre and other GPL software, not just Anaquel's MIT code.
+          labels: |
+            org.opencontainers.image.licenses=MIT AND GPL-3.0-only AND LGPL-3.0-or-later
+            org.opencontainers.image.description=Anaquel, a self-hosted epub library. Includes calibre (GPL v3) and Debian packages under their own licences; see /usr/share/doc/anaquel/NOTICE.
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .

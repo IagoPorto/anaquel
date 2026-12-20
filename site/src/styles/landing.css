@@ -440,6 +440,12 @@ footer a:hover {
   text-decoration-color: currentColor;
 }
 
+footer .trademark {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  color: #a9b8a5;
+}
+
 @media (max-width: 1240px) {
   .hero .stack .slot:nth-child(-n + 3) {
     display: none;

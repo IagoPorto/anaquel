@@ -1,0 +1,35 @@
+Anaquel
+Copyright (c) 2026 Iago Porto
+
+Anaquel's own code is under the MIT License (the LICENSE file, or
+/app/LICENSE in the Docker image).
+
+The Docker image also contains other software, each under its own licence.
+Anaquel does not modify any of it.
+
+- calibre, by Kovid Goyal and contributors. GNU GPL v3.
+  Anaquel runs its ebook-convert as a separate program; it is not linked into
+  Anaquel. It is installed from Debian's calibre and calibre-bin packages.
+  Source: https://github.com/kovidgoyal/calibre, and in Debian:
+  https://sources.debian.org/src/calibre/
+
+- Debian GNU/Linux (trixie) packages, calibre's dependencies among them, each
+  under its own licence. Each package's copyright and licence are in
+  /usr/share/doc/<package>/copyright. The source of every package, at the
+  exact version in the image, is at https://snapshot.debian.org/ and
+  https://sources.debian.org/. List them with: dpkg -l
+
+- Node.js, from the official node image. MIT, with the licences of the
+  libraries it bundles: https://github.com/nodejs/node/blob/main/LICENSE
+
+- npm packages in /app/node_modules, each with its licence in its folder.
+  Among them: sharp and libvips (Apache-2.0 and LGPL-3.0-or-later; source at
+  https://github.com/lovell/sharp and https://github.com/libvips/libvips),
+  and lightningcss (MPL-2.0; source at https://github.com/parcel-bundler/lightningcss).
+
+- Typefaces Young Serif, Jost, Alegreya, Bodoni Moda and Barlow Condensed,
+  through Fontsource. SIL Open Font License 1.1. The notices and licence are
+  served at /licenses.txt.
+
+Kindle is a trademark of Amazon.com, Inc. or its affiliates. Anaquel is not
+affiliated with or endorsed by Amazon.
