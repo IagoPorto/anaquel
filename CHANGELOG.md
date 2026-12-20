@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Security
+
+- The library measures and reads each epub through one open file, so a book that grows between the size check and the read can no longer slip past the size limit. Uploads are checked the same way.
+- Epub descriptions lose their HTML tags until none is left, so nested tags cannot leave a `<script>` behind. The text was never rendered as HTML, so this was not exploitable.
+- The password comparison hashes with HMAC and a random key per start instead of plain SHA-256. Nothing was ever stored; this only quiets the code scanner.
+
 ## 0.1.0 (2026-12-20)
 
 The first release.

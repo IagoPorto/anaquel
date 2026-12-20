@@ -28,6 +28,33 @@ const indexFile = path.join(config.dataDir, "index.json");
 let index: Map<string, Entry> | null = null;
 let running: Promise<Book[]> | null = null;
 
+/**
+ * Reads an open file, up to `max` bytes, measuring it through the same handle,
+ * so the size checked is the size read even if the file changes meanwhile.
+ * Returns null when it is bigger than `max`.
+ */
+async function readHandle(handle: fs.FileHandle, size: number, max: number): Promise<Buffer | null> {
+  if (size > max) return null;
+  const buffer = Buffer.alloc(size);
+  let offset = 0;
+  while (offset < size) {
+    const { bytesRead } = await handle.read(buffer, offset, size - offset, offset);
+    if (bytesRead === 0) break;
+    offset += bytesRead;
+  }
+  return buffer.subarray(0, offset);
+}
+
+/** Opens a file, then measures and reads it through that one handle. */
+async function readCapped(file: string, max: number): Promise<Buffer | null> {
+  const handle = await fs.open(file, "r");
+  try {
+    return await readHandle(handle, (await handle.stat()).size, max);
+  } finally {
+    await handle.close();
+  }
+}
+
 const idFor = (file: string) => createHash("sha256").update(file).digest("hex").slice(0, 12);
 
 async function loadIndex(): Promise<Map<string, Entry>> {
@@ -59,34 +86,41 @@ async function scan(): Promise<Book[]> {
   let changed = files.length !== index.size;
 
   for (const file of files) {
-    const full = path.join(config.libraryDir, file);
-    const stat = await fs.stat(full).catch(() => null);
-    if (!stat?.isFile()) continue;
+    // One handle per file: what is measured is what gets read, even if the file changes meanwhile.
+    const handle = await fs.open(path.join(config.libraryDir, file), "r").catch(() => null);
+    if (!handle) continue;
+    try {
+      const stat = await handle.stat();
+      if (!stat.isFile()) continue;
 
-    const known = index.get(file);
-    if (known && known.mtime === stat.mtimeMs && known.size === stat.size) {
-      next.set(file, known);
-      continue;
-    }
+      const known = index.get(file);
+      if (known && known.mtime === stat.mtimeMs && known.size === stat.size) {
+        next.set(file, known);
+        continue;
+      }
 
-    changed = true;
-    let book: Book | null = null;
-    if (stat.size <= config.maxEpubBytes) {
+      changed = true;
+      let book: Book | null = null;
       try {
-        const meta = readEpub(await fs.readFile(full));
-        book = {
-          ...meta,
-          title: meta.title || path.basename(file).replace(/\.epub$/i, ""),
-          id: idFor(file),
-          file,
-          size: stat.size,
-          addedAt: stat.mtimeMs,
-        };
+        const data = await readHandle(handle, stat.size, config.maxEpubBytes);
+        if (data) {
+          const meta = readEpub(data);
+          book = {
+            ...meta,
+            title: meta.title || path.basename(file).replace(/\.epub$/i, ""),
+            id: idFor(file),
+            file,
+            size: stat.size,
+            addedAt: stat.mtimeMs,
+          };
+        }
       } catch (error) {
         console.warn(`Skipping unreadable epub "${file}":`, (error as Error).message);
       }
+      next.set(file, { mtime: stat.mtimeMs, size: stat.size, book });
+    } finally {
+      await handle.close();
     }
-    next.set(file, { mtime: stat.mtimeMs, size: stat.size, book });
   }
 
   index = next;
@@ -149,8 +183,11 @@ export async function addBook(
       if (from === "docx" || from === "odt") {
         let unsafe: boolean;
         try {
-          unsafe = hasOutsideReferences(await fs.readFile(input));
-        } catch {
+          const data = await readCapped(input, config.maxEpubBytes);
+          if (!data) throw new UploadError("too-large");
+          unsafe = hasOutsideReferences(data);
+        } catch (error) {
+          if (error instanceof UploadError) throw error;
           throw new UploadError("unreadable");
         }
         if (unsafe) throw new UploadError("unsafe");
@@ -164,12 +201,14 @@ export async function addBook(
         console.warn(`Could not convert an uploaded ${from}:`, (error as Error).message);
         throw new UploadError("unreadable");
       }
-      if ((await fs.stat(file)).size > config.maxEpubBytes) throw new UploadError("too-large");
     }
 
+    // Measured and read in one go, so a converted book over the limit is caught here too.
+    const data = await readCapped(file, config.maxEpubBytes);
+    if (!data) throw new UploadError("too-large");
     let meta: EpubMeta;
     try {
-      meta = readEpub(await fs.readFile(file));
+      meta = readEpub(data);
     } catch {
       throw new UploadError(from === "epub" ? "not-epub" : "unreadable");
     }
