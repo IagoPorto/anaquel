@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { config } from "./config";
-import { canConvert, toEpub, type Source } from "./convert";
+import { canConvert, hasOutsideReferences, QueueFull, toEpub, type Source } from "./convert";
 import { readEpub, type EpubMeta } from "./epub";
 import { safeFileName } from "./text";
 
@@ -111,7 +111,7 @@ export async function getBook(id: string): Promise<Book | null> {
 export const bookPath = (book: Book) => path.join(config.libraryDir, book.file);
 
 export class UploadError extends Error {
-  constructor(public code: "too-large" | "not-epub" | "no-converter" | "unreadable") {
+  constructor(public code: "too-large" | "not-epub" | "no-converter" | "unreadable" | "unsafe" | "busy") {
     super(code);
   }
 }
@@ -146,11 +146,21 @@ export async function addBook(
 
     let file = input;
     if (from !== "epub") {
+      if (from === "docx" || from === "odt") {
+        let unsafe: boolean;
+        try {
+          unsafe = hasOutsideReferences(await fs.readFile(input));
+        } catch {
+          throw new UploadError("unreadable");
+        }
+        if (unsafe) throw new UploadError("unsafe");
+      }
       if (!(await canConvert())) throw new UploadError("no-converter");
       file = path.join(work, "converted.epub");
       try {
         await toEpub(input, file, from);
       } catch (error) {
+        if (error instanceof QueueFull) throw new UploadError("busy");
         console.warn(`Could not convert an uploaded ${from}:`, (error as Error).message);
         throw new UploadError("unreadable");
       }

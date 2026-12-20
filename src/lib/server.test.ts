@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { isAuthorized } from "./auth";
 import { parseKindleTargets } from "./config";
-import { fakeEpub } from "./testing";
+import { fakeDocx, fakeEpub } from "./testing";
 
 let root: string;
 let lib: typeof import("./library");
@@ -75,6 +75,14 @@ describe("library", () => {
     );
     expect((await fs.readdir(path.join(root, "books"))).filter((f) => f.startsWith("."))).toEqual([]);
     expect(await lib.listBooks()).toHaveLength(2);
+  });
+
+  it("refuses a DOCX that points at files on the server, calibre or not", async () => {
+    const docx = fakeDocx(
+      `<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="file:///proc/1/environ" TargetMode="External"/>`,
+    );
+    await expect(lib.addBook(stream(docx), "docx", "x.docx")).rejects.toThrow("unsafe");
+    expect((await fs.readdir(path.join(root, "books"))).filter((f) => f.startsWith("."))).toEqual([]);
   });
 
   it("finds books in subfolders and skips broken ones", async () => {

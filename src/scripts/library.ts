@@ -146,8 +146,8 @@ for (const button of dialog.querySelectorAll<HTMLButtonElement>("[data-format]")
   const format = button.dataset.format!;
   button.addEventListener("click", () =>
     act(button, t.converting.replace("{format}", format.toUpperCase()), async (book) => {
-      const { ok } = await post(`/api/books/${book.id}/convert`, { format });
-      if (!ok) return [t.convertFailed, "error"];
+      const { ok, data } = await post(`/api/books/${book.id}/convert`, { format });
+      if (!ok) return [data.error === "busy" ? t.busy : t.convertFailed, "error"];
       const link = document.createElement("a");
       link.href = `/api/books/${book.id}/download?format=${format}`;
       link.download = "";
@@ -183,6 +183,8 @@ const UPLOAD_ERRORS: Record<string, keyof Strings> = {
   "too-large": "uploadTooLarge",
   "not-epub": "uploadNotEpub",
   unreadable: "uploadUnreadable",
+  unsafe: "uploadUnsafe",
+  busy: "busy",
   "no-converter": "uploadNoConverter",
   unsupported: "uploadUnsupported",
 };

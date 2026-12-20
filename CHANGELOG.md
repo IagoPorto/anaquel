@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Security
+
+- DOCX and ODT uploads that point at files outside the document are refused. calibre copied such files into the converted book, so anyone who could upload could read files on the server, the passwords in its environment included.
+- calibre runs with only the environment it needs, without the server's passwords.
+- Anaquel only answers to IP addresses, home-network names and the domains in the new `ANAQUEL_HOSTS`, which stops DNS rebinding. **Behind a reverse proxy with a public domain, add that domain to `ANAQUEL_HOSTS`.**
+- After 10 wrong passwords, an address waits 15 minutes. Setting `ANAQUEL_USER` without `ANAQUEL_PASSWORD` logs a warning.
+- Downloading another format only serves files that were already converted, so a link on another site cannot start conversions. At most 6 conversions wait their turn.
+- The installer recommends a password and asks for extra domain names. The Docker base image is pinned by digest.
+
 - The README has screenshots of the bookcase and the open book, on desktop and phone, and a Spanish version, `README.es.md`.
 
 ## 0.1.0 (2026-12-15)

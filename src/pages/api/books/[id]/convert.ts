@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { canConvert, convert, isFormat } from "../../../../lib/convert";
+import { canConvert, convert, isFormat, QueueFull } from "../../../../lib/convert";
 import { hasType, json } from "../../../../lib/http";
 import { getBook } from "../../../../lib/library";
 
@@ -15,6 +15,7 @@ export const POST: APIRoute = async ({ params, request }) => {
     await convert(book, body.format);
     return json({ url: `/api/books/${book.id}/download?format=${body.format}` });
   } catch (error) {
+    if (error instanceof QueueFull) return json({ error: "busy" }, 503);
     console.error(`Conversion to ${body.format} failed for "${book.file}":`, error);
     return json({ error: "failed" }, 500);
   }

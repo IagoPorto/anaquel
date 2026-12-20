@@ -12,6 +12,7 @@ services:
       - ${LIBRARY_PATH:-./library}:/books
       - data:/data
     environment:
+      ANAQUEL_HOSTS: ${ANAQUEL_HOSTS:-}
       ANAQUEL_USER: ${ANAQUEL_USER:-}
       ANAQUEL_PASSWORD: ${ANAQUEL_PASSWORD:-}
       SMTP_HOST: ${SMTP_HOST:-}
