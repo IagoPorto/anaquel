@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
 
 > ${t.description}
 
-Anaquel is a self-hosted web app for a folder of epub files. It shows them as a bookcase with invented spines and covers, converts them with calibre, and emails them to Kindles. It runs in Docker on a home server, NAS or Raspberry Pi, has no database and is free under the MIT licence.
+Anaquel is a self-hosted web app for a folder of epub files. It shows them as a bookcase with invented spines and covers, converts them with calibre, and emails them to Kindles. It runs in Docker on a home server, NAS, Raspberry Pi or an ordinary Windows, Mac or Linux computer (Docker Desktop), has no database and is free under the MIT licence.
 
 Key facts:
 

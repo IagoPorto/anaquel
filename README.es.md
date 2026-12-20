@@ -62,6 +62,21 @@ El instalador te pregunta dónde están tus epubs, qué puerto usar, una contras
 
 Para actualizar, `git pull` y otra vez `./install.sh`. Tus ajustes se quedan en `.env`.
 
+### En tu propio ordenador
+
+¿Sin servidor? Anaquel funciona igual de bien en un ordenador con Windows, Mac o Linux. Instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) (gratis para uso personal) y ábrelo. Después:
+
+- **Mac o Linux:** abre la Terminal y lanza las tres líneas de arriba.
+- **Windows:** abre PowerShell y lanza:
+
+  ```powershell
+  git clone https://github.com/IagoPorto/anaquel.git
+  cd anaquel
+  docker compose up -d --build
+  ```
+
+Si no le diste otra carpeta al instalador, mete tus epubs en la carpeta `library` dentro de `anaquel`, y abre [http://localhost:4321](http://localhost:4321). Anaquel funciona mientras el ordenador esté encendido; desde el móvil o la tablet, en la misma wifi, entras con la dirección de tu ordenador, por ejemplo `http://192.168.1.20:4321`. ¿Sin git? En GitHub, elige **Code → Download ZIP**, descomprímelo, abre una terminal en esa carpeta y lanza solo la última línea.
+
 El botón **?** de arriba de la estantería abre una página de ayuda. Te dice si las conversiones y el envío al Kindle están activados, y cómo activarlos.
 
 ### A mano

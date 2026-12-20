@@ -8,6 +8,11 @@ export const commands = `git clone ${repo}.git
 cd anaquel
 ./install.sh`;
 
+/** Windows has no bash for install.sh, so it starts Docker Compose with the defaults. */
+export const windowsCommands = `git clone ${repo}.git
+cd anaquel
+docker compose up -d --build`;
+
 export const pagePath = (t: Copy) => (t.lang === "en" ? "/" : "/es/");
 
 /** The landing page as Markdown, for language models and agents that read the web for people. */
@@ -46,6 +51,21 @@ ${commands}
 \`\`\`
 
 ${t.installAfter} ${t.guide}: ${repo}#readme
+
+### ${t.pcTitle}
+
+${t.pcText}
+
+- ${t.pcMac}
+- ${t.pcWindows}
+
+\`\`\`powershell
+${windowsCommands}
+\`\`\`
+
+${t.pcAfter}
+
+${t.pcZip}
 
 ## ${t.creditsTitle}
 

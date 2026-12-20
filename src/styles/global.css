@@ -940,8 +940,10 @@ button:disabled:not([aria-busy]) {
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 4px;
-  background: none;
+  border-radius: 50%;
+  /* Its own dark disc, so it never reads as part of the header buttons behind it. */
+  background: #0d1f1ad9;
+  box-shadow: 0 0 0 1px #ffffff26;
 }
 
 .close {
@@ -949,7 +951,22 @@ button:disabled:not([aria-busy]) {
 }
 
 .close:hover {
-  background: #ffffff1a;
+  background: #1f3a31;
+}
+
+/* Fingers need bigger targets than a mouse pointer. */
+@media (pointer: coarse) {
+  .close {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+  .formats button {
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+  }
+  .back {
+    padding: 0.65rem 0;
+  }
 }
 
 .close svg {

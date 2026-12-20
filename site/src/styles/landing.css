@@ -395,6 +395,36 @@ figcaption {
   text-underline-offset: 0.2em;
 }
 
+.pc {
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid #ffffff24;
+}
+
+.pc h3 {
+  font: 400 1.5rem/1.2 "Young Serif", serif;
+}
+
+.pc p,
+.pc ul {
+  margin-top: 0.8rem;
+}
+
+.pc ul {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pc .terminal {
+  margin-top: 1rem;
+}
+
+.pc .pc-zip {
+  font-size: 0.95rem;
+  color: #cfdccb;
+}
+
 .terminal {
   position: relative;
   border-radius: 5px;
@@ -493,6 +523,17 @@ footer .trademark {
   .terminal button {
     position: static;
     margin: 0 1.4rem 1.2rem;
+  }
+  /* Long lines wrap instead of hiding past the edge. */
+  .terminal pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (pointer: coarse) {
+  .bindery input[type="range"] {
+    height: 2.75rem;
   }
 }
 

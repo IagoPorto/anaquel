@@ -12,7 +12,7 @@ import { designBook, designVars } from "../../../src/lib/design";
 import { strings } from "../../../src/lib/i18n";
 import { surname } from "../../../src/lib/text";
 import { copy } from "../copy";
-import { author, authorUrl, commands, pagePath, repo, structuredData } from "../facts";
+import { author, authorUrl, commands, pagePath, repo, structuredData, windowsCommands } from "../facts";
 import ShelfBook from "./ShelfBook.astro";
 
 interface Props {
@@ -260,10 +260,25 @@ const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c
           <p>{t.installText}</p>
         </div>
         <div class="terminal">
-          <pre tabindex="0"><code id="commands">{commands}</code></pre>
-          <button type="button" id="copy" data-copied={t.copied}>{t.copy}</button>
+          <pre tabindex="0"><code>{commands}</code></pre>
+          <button type="button" class="copy" data-copied={t.copied}>{t.copy}</button>
         </div>
         <p>{t.installAfter} <a href={`${repo}#readme`}>{t.guide}</a>.</p>
+
+        <div class="pc" id="computer">
+          <h3>{t.pcTitle}</h3>
+          <p>{t.pcText}</p>
+          <ul>
+            <li>{t.pcMac}</li>
+            <li>{t.pcWindows}</li>
+          </ul>
+          <div class="terminal">
+            <pre tabindex="0"><code>{windowsCommands}</code></pre>
+            <button type="button" class="copy" data-copied={t.copied}>{t.copy}</button>
+          </div>
+          <p>{t.pcAfter}</p>
+          <p class="pc-zip">{t.pcZip}</p>
+        </div>
       </section>
     </main>
 
