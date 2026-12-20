@@ -814,6 +814,10 @@ button:disabled:not([aria-busy]) {
   text-align: center;
 }
 
+.help .version a {
+  color: inherit;
+}
+
 .help-intro {
   margin-top: 0.6rem;
   color: #5a6357;

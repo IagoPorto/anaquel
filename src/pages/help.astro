@@ -101,6 +101,10 @@ Astro.response.headers.set("Vary", "Accept-Language");
       <p>{t.gmailOther}</p>
     </section>
 
-    <p class="version">{t.version.replace("{version}", pkg.version)}</p>
+    <p class="version">
+      {t.version.replace("{version}", pkg.version)} · <a href="/licenses.txt">{t.licenses}</a>
+      <br />
+      {t.trademark}
+    </p>
   </main>
 </Base>

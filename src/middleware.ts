@@ -24,7 +24,8 @@ const text = (body: string, status: number, extra: Record<string, string> = {}) 
 
 async function handle(context: Parameters<Parameters<typeof defineMiddleware>[0]>[0], next: () => Promise<Response>) {
   const { request, url } = context;
-  if (url.pathname === "/healthz") return next();
+  // Pages written at build time have no visitor to check.
+  if (url.pathname === "/healthz" || context.isPrerendered) return next();
 
   if (!isAllowedHost(request.headers.get("host"), config.hosts)) {
     return text(
