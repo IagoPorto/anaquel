@@ -1,0 +1,64 @@
+---
+// GitHub Pages serves this for any address that does not exist, in either language,
+// so it carries both and the script shows the right one.
+import "@fontsource-variable/alegreya";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/jost";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/young-serif";
+import "../../../src/styles/global.css";
+import "../styles/landing.css";
+import Missing from "../../../src/components/Missing.astro";
+import { copy } from "../copy";
+import { repo } from "../facts";
+
+const { en, es } = copy;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{en.notFoundTitle} · Anaquel</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#24463c" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body class="landing">
+    <header class="cornice">
+      <a class="brand" href="/" id="brand">Anaquel</a>
+      <nav>
+        <a href={repo}>GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="bookcase not-found">
+        <div data-lang="en">
+          <Missing title={en.notFoundTitle} text={en.notFoundText} back={en.notFoundBack} href="/" />
+        </div>
+        <div data-lang="es" lang="es" data-title={`${es.notFoundTitle} · Anaquel`} hidden>
+          <Missing title={es.notFoundTitle} text={es.notFoundText} back={es.notFoundBack} href="/es/" />
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Spanish for addresses under /es/, or for a browser set to Spanish.
+      const spanish =
+        location.pathname.startsWith("/es/") || location.pathname === "/es" || navigator.language.startsWith("es");
+      if (spanish) {
+        document.documentElement.lang = "es";
+        const es = document.querySelector<HTMLElement>('[data-lang="es"]')!;
+        document.title = es.dataset.title!;
+        document.querySelector<HTMLElement>('[data-lang="en"]')!.hidden = true;
+        es.hidden = false;
+        document.getElementById("brand")!.setAttribute("href", "/es/");
+      }
+    </script>
+  </body>
+</html>

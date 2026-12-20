@@ -1,0 +1,54 @@
+---
+import { classics } from "../../scripts/classics.mjs";
+import { designBook, designVars } from "../lib/design";
+import { surname } from "../lib/text";
+import Volume from "./Volume.astro";
+
+/** The not-found page's shelf: a gap where a book should be, and its neighbour leaning into it. */
+interface Props {
+  title: string;
+  text: string;
+  back: string;
+  href: string;
+}
+
+const { title, text, back, href } = Astro.props;
+
+const shelf = ["Moby-Dick; or, The Whale", "Niebla", "Jane Eyre", "La Regenta", "Dracula"].map((name) => {
+  const book = classics.find((b) => b[0] === name);
+  if (!book) throw new Error(`No classic called "${name}"`);
+  const [bookTitle, author, fileAs, language, , pages] = book;
+  const last = surname(author, fileAs);
+  return { author, last, design: designBook({ title: bookTitle, authors: [author], surname: last, language, pages }) };
+});
+// The gap goes before the last book, which then has nothing to hold it up.
+const before = shelf.slice(0, -1);
+const leaning = shelf.at(-1)!;
+---
+
+<div class="missing">
+  <ul class="shelves missing-shelf" aria-hidden="true">
+    {
+      before.map((b) => (
+        <li class="slot" style={designVars(b.design)}>
+          <span class="book">
+            <Volume design={b.design} author={b.author} surname={b.last} />
+          </span>
+        </li>
+      ))
+    }
+    <li class="slot gap" style={{ "--w": 44, "--h": 250 }}></li>
+    <li class="slot" style={designVars(leaning.design)}>
+      <span class="book">
+        <Volume design={leaning.design} author={leaning.author} surname={leaning.last} />
+      </span>
+    </li>
+  </ul>
+
+  <div class="missing-text">
+    <p class="missing-code">404</p>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <a class="action primary" href={href}>{back}</a>
+  </div>
+</div>
