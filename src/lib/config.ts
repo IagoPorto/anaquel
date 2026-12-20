@@ -1,4 +1,5 @@
 import path from "node:path";
+import { parseHosts } from "./hosts";
 
 export interface KindleTarget {
   name: string;
@@ -35,4 +36,10 @@ export const config = {
     from: env.SMTP_FROM || env.SMTP_USER || "",
   },
   kindles: parseKindleTargets(env.KINDLE_EMAILS),
+  /** Domain names Anaquel answers to, besides IP addresses and home-network names. */
+  hosts: parseHosts(env.ANAQUEL_HOSTS),
 };
+
+if (config.user && !config.password) {
+  console.warn("ANAQUEL_USER is set but ANAQUEL_PASSWORD is empty: the password is blank. Set ANAQUEL_PASSWORD.");
+}

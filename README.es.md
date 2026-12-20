@@ -100,11 +100,21 @@ Todos son opcionales y van en `.env`.
 | `LIBRARY_PATH` | Carpeta con tus epubs en el servidor. Incluye las subcarpetas. |
 | `ANAQUEL_PORT` | Puerto en el servidor. `4321` si no lo pones. |
 | `PUID`, `PGID` | Usuario dueño de esa carpeta (`id -u`, `id -g`). Para subir libros hace falta permiso de escritura. |
+| `ANAQUEL_HOSTS` | Nombres de dominio a los que responde, además de direcciones IP y nombres de la red de casa (`solaris`, `nas.local`, `*.lan`, `*.home.arpa`, `*.ts.net`). Hace falta detrás de un proxy inverso con dominio público: `libros.ejemplo.com`, o `.ejemplo.com` para sus subdominios. |
 | `ANAQUEL_USER`, `ANAQUEL_PASSWORD` | Pide este usuario y contraseña. Sin ellos, cualquiera que llegue al servidor puede usar la biblioteca. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Cuenta de correo con la que se envía al Kindle. |
 | `KINDLE_EMAILS` | Uno o varios Kindles: `Ana:ana_123@kindle.com,Leo:leo_456@kindle.com` |
 
 Anaquel está pensado para la red de casa o una VPN como Tailscale. Para ponerlo en internet, pon una contraseña y un proxy inverso con HTTPS.
+
+### Seguridad
+
+- **Pon una contraseña**, salvo que te fíes de todos los de tu red. Tras 10 contraseñas incorrectas, esa dirección espera 15 minutos.
+- Anaquel solo responde a los nombres de arriba, así que una web que visites no puede llegar a él a través de tu navegador apuntando su dominio a tu servidor (DNS rebinding). Cualquier otro nombre recibe un *421* hasta que lo añadas a `ANAQUEL_HOSTS`.
+- Los DOCX y ODT que apuntan a archivos de fuera, como una imagen enlazada desde el disco del servidor, se rechazan en vez de convertirse, porque calibre copiaría esos archivos dentro del libro. Guarda el documento con las imágenes incrustadas.
+- calibre se ejecuta sin las contraseñas del servidor en su entorno, solo unas pocas conversiones pueden esperar turno, y convertir solo empieza desde la página del libro, nunca desde un enlace.
+
+¿Has encontrado un problema de seguridad? Avisa en privado con *Report a vulnerability* de GitHub, no en un issue.
 
 ### Enviar al Kindle
 

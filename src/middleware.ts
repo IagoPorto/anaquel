@@ -1,6 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
-import { isAuthorized } from "./lib/auth";
+import { Attempts, isAuthorized } from "./lib/auth";
 import { config } from "./lib/config";
+import { isAllowedHost } from "./lib/hosts";
 
 const headers: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
@@ -15,15 +16,45 @@ if (import.meta.env.PROD) {
     "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'";
 }
 
-export const onRequest = defineMiddleware(async ({ request, url }, next) => {
-  const open = url.pathname === "/healthz";
-  const ok = open || isAuthorized(request.headers.get("authorization"), config.user, config.password);
-  const response = ok
-    ? await next()
-    : new Response("Unauthorized", {
-        status: 401,
-        headers: { "WWW-Authenticate": 'Basic realm="Anaquel", charset="UTF-8"' },
-      });
+const attempts = new Attempts();
+
+const text = (body: string, status: number, extra: Record<string, string> = {}) =>
+  new Response(body, { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...extra } });
+
+async function handle(context: Parameters<Parameters<typeof defineMiddleware>[0]>[0], next: () => Promise<Response>) {
+  const { request, url } = context;
+  if (url.pathname === "/healthz") return next();
+
+  if (!isAllowedHost(request.headers.get("host"), config.hosts)) {
+    return text(
+      "Anaquel does not answer to this address. Add it to ANAQUEL_HOSTS in .env and restart.\n" +
+        "Anaquel no responde a esta dirección. Añádela a ANAQUEL_HOSTS en .env y reinicia.",
+      421,
+    );
+  }
+
+  if (!config.user && !config.password) return next();
+
+  let address = "unknown";
+  try {
+    address = context.clientAddress;
+  } catch {
+    // The adapter did not say who is asking: count them all together.
+  }
+  if (attempts.blocked(address)) return text("Too many wrong passwords. Try again later.", 429, { "Retry-After": "900" });
+
+  const header = request.headers.get("authorization");
+  if (isAuthorized(header, config.user, config.password)) {
+    attempts.succeed(address);
+    return next();
+  }
+  // A browser's first request carries no password: only a wrong one counts.
+  if (header) attempts.fail(address);
+  return text("Unauthorized", 401, { "WWW-Authenticate": 'Basic realm="Anaquel", charset="UTF-8"' });
+}
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  const response = await handle(context, next);
   for (const [name, value] of Object.entries(headers)) response.headers.set(name, value);
   return response;
 });

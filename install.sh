@@ -48,10 +48,18 @@ else
   [[ "$port" =~ ^[0-9]+$ ]] || fail "The port must be a number."
 
   say ""
-  say "A password keeps out anyone else on your network. Leave it empty for none."
-  ask_secret password "Password:"
+  say "A password keeps out anyone else on your network. We recommend one."
+  ask_secret password "Password (Enter for none):"
   user=""
-  [ -n "$password" ] && ask user "User name:" "reader"
+  if [ -n "$password" ]; then
+    ask user "User name:" "reader"
+  else
+    say "${dim}No password: anyone who can reach this server can see, download and add books.${reset}"
+  fi
+
+  say ""
+  say "Anaquel answers to IP addresses and home-network names (solaris, nas.local, a .ts.net name)."
+  ask hosts "Any other domain you will open it at, such as books.example.com? Enter for none:" ""
 
   say ""
   ask kindle "Set up Send to Kindle now? You can do it later in .env (y/n)" "n"
@@ -66,7 +74,7 @@ else
     say "${dim}Remember to add $smtp_user to the approved senders in Amazon > Content & Devices > Preferences.${reset}"
   fi
 
-  for value in "$books" "$user" "$password" "$smtp_host" "$smtp_port" "$smtp_user" "$smtp_password" "$kindles"; do
+  for value in "$books" "$hosts" "$user" "$password" "$smtp_host" "$smtp_port" "$smtp_user" "$smtp_password" "$kindles"; do
     [[ "$value" != *"'"* ]] || fail "Values cannot contain a single quote ('). Run ./install.sh again."
   done
 
@@ -81,6 +89,7 @@ LIBRARY_PATH=$(quoted "$books")
 ANAQUEL_PORT=$(quoted "$port")
 PUID=$puid
 PGID=$pgid
+ANAQUEL_HOSTS=$(quoted "$hosts")
 ANAQUEL_USER=$(quoted "$user")
 ANAQUEL_PASSWORD=$(quoted "$password")
 SMTP_HOST=$(quoted "$smtp_host")

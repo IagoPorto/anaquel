@@ -3,7 +3,7 @@ import { isSource, type Source } from "../../../lib/convert";
 import { hasType, json } from "../../../lib/http";
 import { addBook, UploadError } from "../../../lib/library";
 
-const STATUS = { "too-large": 413, "no-converter": 415, "not-epub": 422, unreadable: 422 } as const;
+const STATUS = { "too-large": 413, "no-converter": 415, "not-epub": 422, unreadable: 422, unsafe: 422, busy: 503 } as const;
 
 /**
  * Takes an epub as `application/epub+zip`, or another format as

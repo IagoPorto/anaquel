@@ -1,4 +1,5 @@
-FROM --platform=$BUILDPLATFORM node:26-trixie-slim AS build
+# Pinned by digest; Dependabot moves it.
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -6,7 +7,7 @@ COPY . .
 # Every dependency is plain JavaScript, so node_modules works on any platform.
 RUN npm run build && npm prune --omit=dev
 
-FROM node:26-trixie-slim
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 # calibre's ebook-convert does the format conversions. It is most of the image's size.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends calibre-bin calibre fonts-liberation \

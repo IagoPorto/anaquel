@@ -100,11 +100,21 @@ All of them are optional and live in `.env`.
 | `LIBRARY_PATH` | Folder with your epubs on the host. Subfolders are included. |
 | `ANAQUEL_PORT` | Port on the host. `4321` if unset. |
 | `PUID`, `PGID` | User that owns that folder (`id -u`, `id -g`). Uploads need write access. |
+| `ANAQUEL_HOSTS` | Domain names it answers to, besides IP addresses and home-network names (`solaris`, `nas.local`, `*.lan`, `*.home.arpa`, `*.ts.net`). Needed behind a reverse proxy with a public domain: `books.example.com`, or `.example.com` for its subdomains. |
 | `ANAQUEL_USER`, `ANAQUEL_PASSWORD` | Asks for this user and password. Without them, anyone who can reach the server can use the library. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Mail account used to send to Kindle. |
 | `KINDLE_EMAILS` | One or more Kindles: `Ana:ana_123@kindle.com,Leo:leo_456@kindle.com` |
 
 Anaquel is made for a home network or a VPN such as Tailscale. To put it on the internet, set a password and use an HTTPS reverse proxy.
+
+### Security
+
+- **Set a password** unless you trust everyone on your network. After 10 wrong passwords, an address waits 15 minutes.
+- Anaquel only answers to the names above, so a website you visit cannot reach it through your browser by pointing its own domain at your server (DNS rebinding). Any other name gets *421* until you add it to `ANAQUEL_HOSTS`.
+- DOCX and ODT files that point at files outside themselves, such as an image linked from the server's disk, are refused instead of converted, because calibre would copy those files into the book. Save the document with its images embedded.
+- calibre runs without the server's passwords in its environment, a few conversions at most wait their turn, and converting only starts from the book's page, never from a link.
+
+Found a security problem? Please report it privately through GitHub's *Report a vulnerability*, not in an issue.
 
 ### Send to Kindle
 

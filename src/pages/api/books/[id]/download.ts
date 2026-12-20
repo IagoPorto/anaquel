@@ -2,11 +2,15 @@ import { createReadStream } from "node:fs";
 import fs from "node:fs/promises";
 import { Readable } from "node:stream";
 import type { APIRoute } from "astro";
-import { canConvert, convert, FORMATS, isFormat } from "../../../../lib/convert";
+import { converted, FORMATS, isFormat } from "../../../../lib/convert";
 import { json } from "../../../../lib/http";
 import { bookPath, getBook } from "../../../../lib/library";
 import { safeFileName } from "../../../../lib/text";
 
+/**
+ * Sends the epub, or a format that POST /convert has already made. A GET never starts
+ * calibre, so a link or image on another site cannot queue conversions.
+ */
 export const GET: APIRoute = async ({ params, url }) => {
   const format = url.searchParams.get("format") ?? "epub";
   if (format !== "epub" && !isFormat(format)) return json({ error: "bad-format" }, 400);
@@ -16,13 +20,9 @@ export const GET: APIRoute = async ({ params, url }) => {
   let file = bookPath(book);
   let type = "application/epub+zip";
   if (format !== "epub") {
-    if (!(await canConvert())) return json({ error: "no-converter" }, 501);
-    try {
-      file = await convert(book, format);
-    } catch (error) {
-      console.error(`Conversion to ${format} failed for "${book.file}":`, error);
-      return json({ error: "failed" }, 500);
-    }
+    const ready = await converted(book, format);
+    if (!ready) return json({ error: "not-converted" }, 409);
+    file = ready;
     type = FORMATS[format];
   }
 
