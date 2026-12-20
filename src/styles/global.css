@@ -848,6 +848,17 @@ button:disabled:not([aria-busy]) {
   margin-top: 0.7rem;
 }
 
+.help ul {
+  margin-top: 0.7rem;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.help .install-app {
+  margin-top: 1rem;
+}
+
 .help ol {
   padding-left: 1.3rem;
   display: grid;

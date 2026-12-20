@@ -81,6 +81,21 @@ const es = {
     "Esa contraseña da acceso al correo de la cuenta, así que guárdala solo en el .env del servidor y no la compartas. Lo más tranquilo es crear una cuenta de Gmail solo para enviar libros, y aprobar esa dirección en Amazon.",
   gmailOther:
     "¿Usas otro correo? Busca en su ayuda los datos SMTP (el servidor y el puerto, casi siempre 587) y si pide una contraseña de aplicación: la mayoría la pide.",
+  appTitle: "Instálalo como app",
+  appText:
+    "Anaquel se abre también como una app: con su icono en el móvil o en el escritorio, en su propia ventana y sin la barra del navegador.",
+  appInstall: "Instalar Anaquel",
+  appSteps: [
+    "Ordenador, con Chrome o Edge: pulsa el icono de instalar al final de la barra de direcciones, o el menú → Instalar Anaquel.",
+    "iPhone o iPad, con Safari: Compartir → Añadir a pantalla de inicio.",
+    "Android, con Chrome: menú ⋮ → Instalar app o Añadir a pantalla de inicio.",
+  ],
+  appSecure:
+    "Los navegadores solo instalan apps desde direcciones seguras: las que empiezan por https:// y localhost. Desde una dirección como http://192.168.1.20:4321, Android y el ordenador solo crean un acceso directo que se abre en una pestaña normal.",
+  appInsecureNow: "Ahora mismo entras por una dirección sin https.",
+  appTailscale:
+    "Lo más sencillo para tener https en casa es Tailscale: activa HTTPS en su consola y ejecuta {command} en el servidor. Tendrás una dirección https://nombre.tu-red.ts.net con certificado, desde cualquier sitio, y Anaquel la acepta tal cual.",
+  appProxy: "¿Usas tu propio dominio con Caddy, Nginx u otro proxy? Añádelo a ANAQUEL_HOSTS en el .env.",
   unauthorized: "Hace falta el usuario y la contraseña de esta biblioteca.",
   tooManyAttempts: "Demasiadas contraseñas incorrectas. Espera 15 minutos y vuelve a probar.",
   kindleReadyFor: "Envía a: {names}.",
@@ -173,6 +188,21 @@ const en: typeof es = {
     "That password gives access to the account's mail, so keep it only in the server's .env and don't share it. The calmest option is a Gmail account just for sending books, approved as a sender in Amazon.",
   gmailOther:
     "Using another mail provider? Look in its help for the SMTP details (the server and the port, nearly always 587) and whether it asks for an app password: most do.",
+  appTitle: "Install it as an app",
+  appText:
+    "Anaquel also opens as an app: with its own icon on your phone or desktop, in its own window and without the browser bar.",
+  appInstall: "Install Anaquel",
+  appSteps: [
+    "Computer, with Chrome or Edge: press the install icon at the end of the address bar, or the menu → Install Anaquel.",
+    "iPhone or iPad, with Safari: Share → Add to Home Screen.",
+    "Android, with Chrome: menu ⋮ → Install app or Add to Home screen.",
+  ],
+  appSecure:
+    "Browsers only install apps from secure addresses: those starting with https://, and localhost. From an address like http://192.168.1.20:4321, Android and computers only make a shortcut that opens in an ordinary tab.",
+  appInsecureNow: "You are on an address without https right now.",
+  appTailscale:
+    "The easiest way to get https at home is Tailscale: turn HTTPS on in its console and run {command} on the server. You get an address like https://name.your-net.ts.net with a certificate, from anywhere, and Anaquel accepts it as it is.",
+  appProxy: "Using your own domain with Caddy, Nginx or another proxy? Add it to ANAQUEL_HOSTS in .env.",
   unauthorized: "This library needs its user name and password.",
   tooManyAttempts: "Too many wrong passwords. Wait 15 minutes and try again.",
   kindleReadyFor: "Sends to: {names}.",

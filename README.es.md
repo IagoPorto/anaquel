@@ -77,6 +77,16 @@ Para actualizar, `git pull` y otra vez `./install.sh`. Tus ajustes se quedan en 
 
 Si no le diste otra carpeta al instalador, mete tus epubs en la carpeta `library` dentro de `anaquel`, y abre [http://localhost:4321](http://localhost:4321). Anaquel funciona mientras el ordenador esté encendido; desde el móvil o la tablet, en la misma wifi, entras con la dirección de tu ordenador, por ejemplo `http://192.168.1.20:4321`. ¿Sin git? En GitHub, elige **Code → Download ZIP**, descomprímelo, abre una terminal en esa carpeta y lanza solo la última línea.
 
+### Instálalo como app
+
+Anaquel se abre también como una app, con su icono y su propia ventana:
+
+- **Ordenador (Chrome o Edge):** el icono de instalar al final de la barra de direcciones, o el menú → *Instalar Anaquel*.
+- **iPhone o iPad (Safari):** *Compartir → Añadir a pantalla de inicio*.
+- **Android (Chrome):** menú ⋮ → *Instalar app*.
+
+Los navegadores solo instalan apps desde direcciones seguras: `https://` y `localhost`. Desde `http://192.168.1.20:4321`, Android y el ordenador solo crean un acceso directo que se abre en una pestaña. Lo más sencillo para tener https en casa es [Tailscale](https://tailscale.com/kb/1312/serve): activa HTTPS en su consola y ejecuta `tailscale serve --bg 4321` en el servidor. Anaquel acepta las direcciones `*.ts.net` tal cual; si usas tu propio dominio con Caddy o Nginx, añádelo a `ANAQUEL_HOSTS`.
+
 El botón **?** de arriba de la estantería abre una página de ayuda. Te dice si las conversiones y el envío al Kindle están activados, y cómo activarlos.
 
 ### A mano

@@ -101,6 +101,23 @@ Astro.response.headers.set("Vary", "Accept-Language");
       <p>{t.gmailOther}</p>
     </section>
 
+    <section id="app">
+      <h3>{t.appTitle}</h3>
+      <p>{t.appText}</p>
+      <button class="action primary install-app" type="button" id="install-app" hidden>{t.appInstall}</button>
+      <ul>
+        {t.appSteps.map((step) => <li>{step}</li>)}
+      </ul>
+      <p>
+        {t.appSecure}
+        <strong id="insecure-now" hidden> {t.appInsecureNow}</strong>
+      </p>
+      <p>
+        {t.appTailscale.split("{command}")[0]}<code>tailscale serve --bg 4321</code>{t.appTailscale.split("{command}")[1]}
+      </p>
+      <p>{t.appProxy}</p>
+    </section>
+
     <p class="version">
       {t.version.replace("{version}", pkg.version)} · <a href="/licenses.txt">{t.licenses}</a>
       <br />
@@ -108,3 +125,23 @@ Astro.response.headers.set("Vary", "Accept-Language");
     </p>
   </main>
 </Base>
+
+<script>
+  // Chrome and Edge offer their own install prompt; keep it for the button instead of the mini-bar.
+  const button = document.getElementById("install-app")!;
+  let prompt: (Event & { prompt(): Promise<void> }) | null = null;
+
+  addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    prompt = event as typeof prompt;
+    button.hidden = false;
+  });
+  button.addEventListener("click", async () => {
+    await prompt?.prompt();
+    prompt = null;
+    button.hidden = true;
+  });
+  addEventListener("appinstalled", () => (button.hidden = true));
+
+  document.getElementById("insecure-now")!.hidden = isSecureContext;
+</script>
