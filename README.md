@@ -77,6 +77,16 @@ No server? Anaquel runs just as well on a Windows, Mac or Linux computer. Instal
 
 Unless you gave the installer another folder, put your epubs in the `library` folder inside `anaquel`, and open [http://localhost:4321](http://localhost:4321). Anaquel works while the computer is on; phones and tablets on the same Wi-Fi can open it at your computer's address, such as `http://192.168.1.20:4321`. No git? On GitHub, choose **Code → Download ZIP**, unzip it, open a terminal in that folder and run only the last line.
 
+### Install it as an app
+
+Anaquel can open as an app, with its own icon and window:
+
+- **Computer (Chrome or Edge):** the install icon at the end of the address bar, or the menu → *Install Anaquel*.
+- **iPhone or iPad (Safari):** *Share → Add to Home Screen*.
+- **Android (Chrome):** menu ⋮ → *Install app*.
+
+Browsers only install apps from secure addresses: `https://` and `localhost`. From `http://192.168.1.20:4321`, Android and computers only make a shortcut that opens in a tab. The easiest way to get https at home is [Tailscale](https://tailscale.com/kb/1312/serve): turn HTTPS on in its console and run `tailscale serve --bg 4321` on the server. Anaquel accepts `*.ts.net` addresses as they are; for your own domain behind Caddy or Nginx, add it to `ANAQUEL_HOSTS`.
+
 The **?** button at the top of the bookcase opens a help page. It shows whether conversions and Send to Kindle are on, and how to turn them on.
 
 ### By hand
