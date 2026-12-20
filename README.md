@@ -8,7 +8,7 @@
 
 A self-hosted library where every book has a spine. Hover over one and it slides off the shelf and turns to show its cover.
 
-**English** · [Español](README.es.md)
+**[Website](https://anaquel.iagoporto.com)** · **English** · [Español](README.es.md)
 
 [![CI](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml/badge.svg)](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2d5a4a.svg)](LICENSE)
@@ -17,7 +17,7 @@ A self-hosted library where every book has a spine. Hover over one and it slides
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-2d5a4a?logo=typescript&logoColor=white)
 ![calibre](https://img.shields.io/badge/conversions-calibre-2d5a4a)
 
-<img src="docs/screenshots/bookcase-en.jpg" alt="A green bookcase full of classics, with Moby-Dick pulled out of the shelf to show its cover">
+<img src="docs/screenshots/bookcase-en.webp" alt="The pointer glides along a green bookcase full of classics; each spine slides out as it passes, and a click opens Jane Eyre">
 
 </div>
 
@@ -188,7 +188,7 @@ npm run site:dev                                  # http://localhost:4321
 SITE_URL=https://your-domain npm run site:build   # writes site/dist
 ```
 
-`SITE_URL` goes into the canonical links, social previews, `sitemap.xml` and `robots.txt`. Any static host can serve `site/dist`.
+`SITE_URL` goes into the canonical links, social previews, `sitemap.xml` and `robots.txt`. Any static host can serve `site/dist`. The `Landing page` workflow builds it with `SITE_URL=https://anaquel.iagoporto.com` and publishes it to GitHub Pages on every push to `main` that touches it.
 
 Besides the two pages, the build writes what search engines and AI agents look for:
 

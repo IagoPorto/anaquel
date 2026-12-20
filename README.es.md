@@ -8,7 +8,7 @@
 
 Una biblioteca para tu propio servidor donde cada libro tiene su lomo. Pasa el ratón por uno y saldrá del estante y se girará para enseñarte la portada.
 
-[English](README.md) · **Español**
+**[Web](https://anaquel.iagoporto.com)** · [English](README.md) · **Español**
 
 [![CI](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml/badge.svg)](https://github.com/IagoPorto/anaquel/actions/workflows/ci.yml)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-2d5a4a.svg)](LICENSE)
@@ -17,7 +17,7 @@ Una biblioteca para tu propio servidor donde cada libro tiene su lomo. Pasa el r
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-2d5a4a?logo=typescript&logoColor=white)
 ![calibre](https://img.shields.io/badge/conversiones-calibre-2d5a4a)
 
-<img src="docs/screenshots/bookcase-es.jpg" alt="Una estantería verde llena de clásicos, con Moby-Dick fuera del estante enseñando la portada">
+<img src="docs/screenshots/bookcase-es.webp" alt="El puntero recorre una estantería verde llena de clásicos; cada lomo sale del estante al pasar, y un clic abre Jane Eyre">
 
 </div>
 
