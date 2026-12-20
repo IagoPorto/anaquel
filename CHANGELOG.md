@@ -2,36 +2,7 @@
 
 ## Unreleased
 
-- The landing page is published to GitHub Pages at anaquel.iagoporto.com by a new workflow, and the README opens with an animation of the bookcase and a link to it.
-- The help page and the README explain how to install Anaquel as an app on a computer, iPhone or Android, why that needs https, and how to get it with Tailscale. Chrome and Edge show an Install button right on the help page.
-- The landing page and the README explain how to run Anaquel on your own Windows, Mac or Linux computer with Docker Desktop, not only on a server.
-
-### Fixed
-
-- Phones and tablets: bigger touch targets for the format buttons, the help page's back link and the landing's page slider; the book's close button has its own disc so it no longer blends into the header behind it; the install commands wrap on narrow screens.
-- The book count says "1 book", not "1 books", when a search leaves a single book.
-- The password prompt's cancel page and the too-many-attempts page are in Spanish or English, following the browser.
-- The help page explains Gmail app passwords step by step: why Google asks for one, how to make it and how to keep it safe.
-
-### Legal
-
-- The app and the landing page serve `/licenses.txt`, with the typefaces' SIL Open Font License and copyright notices, which the trimmed font files no longer carry, and Anaquel's MIT licence.
-- The Docker image carries a `NOTICE` (`/usr/share/doc/anaquel/NOTICE`) that lists the software it includes, calibre's GPL v3 among it, and where each one's source is. Its licence label no longer says only MIT.
-- A note that Kindle is a trademark of Amazon and Anaquel is not affiliated, on the landing page, the help page and in the README, which also says that Anaquel does not remove DRM.
-- `SECURITY.md` and `CONTRIBUTING.md`.
-
-### Security
-
-- DOCX and ODT uploads that point at files outside the document are refused. calibre copied such files into the converted book, so anyone who could upload could read files on the server, the passwords in its environment included.
-- calibre runs with only the environment it needs, without the server's passwords.
-- Anaquel only answers to IP addresses, home-network names and the domains in the new `ANAQUEL_HOSTS`, which stops DNS rebinding. **Behind a reverse proxy with a public domain, add that domain to `ANAQUEL_HOSTS`.**
-- After 10 wrong passwords, an address waits 15 minutes. Setting `ANAQUEL_USER` without `ANAQUEL_PASSWORD` logs a warning.
-- Downloading another format only serves files that were already converted, so a link on another site cannot start conversions. At most 6 conversions wait their turn.
-- The installer recommends a password and asks for extra domain names. The Docker base image is pinned by digest.
-
-- The README has screenshots of the bookcase and the open book, on desktop and phone, and a Spanish version, `README.es.md`.
-
-## 0.1.0 (2026-12-15)
+## 0.1.0 (2026-12-20)
 
 The first release.
 
@@ -62,3 +33,33 @@ The first release.
 - A static site in English and Spanish that runs the real bookcase, with a bindery to try your own titles and a sample of the open book.
 - Says plainly what Anaquel is built on: calibre does the conversions, and the page and README credit it and the other projects, with their licenses.
 - Open Graph and Twitter cards, schema.org data, `sitemap.xml` and `robots.txt`, plus `llms.txt` and each page as Markdown for AI agents.
+
+### Docs and website
+
+- The landing page is published to GitHub Pages at anaquel.iagoporto.com by a new workflow, and the README opens with an animation of the bookcase and a link to it.
+- The help page and the README explain how to install Anaquel as an app on a computer, iPhone or Android, why that needs https, and how to get it with Tailscale. Chrome and Edge show an Install button right on the help page.
+- The landing page and the README explain how to run Anaquel on your own Windows, Mac or Linux computer with Docker Desktop, not only on a server.
+- The README has screenshots of the bookcase and the open book, on desktop and phone, and a Spanish version, `README.es.md`.
+
+### Phones, help and translations
+
+- Phones and tablets: bigger touch targets for the format buttons, the help page's back link and the landing's page slider; the book's close button has its own disc so it no longer blends into the header behind it; the install commands wrap on narrow screens.
+- The book count says "1 book", not "1 books", when a search leaves a single book.
+- The password prompt's cancel page and the too-many-attempts page are in Spanish or English, following the browser.
+- The help page explains Gmail app passwords step by step: why Google asks for one, how to make it and how to keep it safe.
+
+### Legal
+
+- The app and the landing page serve `/licenses.txt`, with the typefaces' SIL Open Font License and copyright notices, which the trimmed font files no longer carry, and Anaquel's MIT licence.
+- The Docker image carries a `NOTICE` (`/usr/share/doc/anaquel/NOTICE`) that lists the software it includes, calibre's GPL v3 among it, and where each one's source is. Its licence label no longer says only MIT.
+- A note that Kindle is a trademark of Amazon and Anaquel is not affiliated, on the landing page, the help page and in the README, which also says that Anaquel does not remove DRM.
+- `SECURITY.md` and `CONTRIBUTING.md`.
+
+### Security
+
+- DOCX and ODT uploads that point at files outside the document are refused. calibre copied such files into the converted book, so anyone who could upload could read files on the server, the passwords in its environment included.
+- calibre runs with only the environment it needs, without the server's passwords.
+- Anaquel only answers to IP addresses, home-network names and the domains in the new `ANAQUEL_HOSTS`, which stops DNS rebinding. **Behind a reverse proxy with a public domain, add that domain to `ANAQUEL_HOSTS`.**
+- After 10 wrong passwords, an address waits 15 minutes. Setting `ANAQUEL_USER` without `ANAQUEL_PASSWORD` logs a warning.
+- Downloading another format only serves files that were already converted, so a link on another site cannot start conversions. At most 6 conversions wait their turn.
+- The installer recommends a password and asks for extra domain names. The Docker base image is pinned by digest.
