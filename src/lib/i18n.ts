@@ -68,8 +68,21 @@ const es = {
     "Escribe los datos en el archivo .env de Anaquel, en el servidor:",
     "Reinicia Anaquel. Con Docker: docker compose up -d",
   ],
-  kindleEnv: "SMTP_HOST=smtp.gmail.com\nSMTP_USER=tu@gmail.com\nSMTP_PASSWORD=contraseña-de-aplicación\nKINDLE_EMAILS=Mi Kindle:tu_nombre@kindle.com",
-  kindleGmail: "Con Gmail usa una contraseña de aplicación, no la de tu cuenta.",
+  kindleEnv: "SMTP_HOST=smtp.gmail.com\nSMTP_USER=tu@gmail.com\nSMTP_PASSWORD=abcdefghijklmnop\nKINDLE_EMAILS=Mi Kindle:tu_nombre@kindle.com",
+  gmailTitle: "La contraseña, si envías desde Gmail",
+  gmailWhy:
+    "Google no deja que otros programas envíen correo con la contraseña de tu cuenta. Lo que necesitas es una contraseña de aplicación: 16 letras que crea Google para un solo programa. Sirven solo para enviar desde Anaquel, tu contraseña de verdad nunca llega al servidor y puedes borrarlas cuando quieras sin tocar nada más.",
+  gmailSteps: [
+    "Activa la verificación en dos pasos en tu cuenta de Google, si no la tienes. Sin ella, la opción no aparece.",
+    "Abre {link}, escribe un nombre como «Anaquel» y pulsa Crear.",
+    "Copia las 16 letras, sin espacios, en SMTP_PASSWORD. Google solo te las enseña una vez: si las pierdes, borra esa contraseña y crea otra.",
+  ],
+  gmailCare:
+    "Esa contraseña da acceso al correo de la cuenta, así que guárdala solo en el .env del servidor y no la compartas. Lo más tranquilo es crear una cuenta de Gmail solo para enviar libros, y aprobar esa dirección en Amazon.",
+  gmailOther:
+    "¿Usas otro correo? Busca en su ayuda los datos SMTP (el servidor y el puerto, casi siempre 587) y si pide una contraseña de aplicación: la mayoría la pide.",
+  unauthorized: "Hace falta el usuario y la contraseña de esta biblioteca.",
+  tooManyAttempts: "Demasiadas contraseñas incorrectas. Espera 15 minutos y vuelve a probar.",
   kindleReadyFor: "Envía a: {names}.",
   back: "Volver a la estantería",
   version: "Anaquel {version}",
@@ -145,8 +158,21 @@ const en: typeof es = {
     "Put the details in Anaquel's .env file, on the server:",
     "Restart Anaquel. With Docker: docker compose up -d",
   ],
-  kindleEnv: "SMTP_HOST=smtp.gmail.com\nSMTP_USER=you@gmail.com\nSMTP_PASSWORD=app-password\nKINDLE_EMAILS=My Kindle:your_name@kindle.com",
-  kindleGmail: "With Gmail, use an app password, not your account's password.",
+  kindleEnv: "SMTP_HOST=smtp.gmail.com\nSMTP_USER=you@gmail.com\nSMTP_PASSWORD=abcdefghijklmnop\nKINDLE_EMAILS=My Kindle:your_name@kindle.com",
+  gmailTitle: "The password, if you send from Gmail",
+  gmailWhy:
+    "Google does not let other programs send mail with your account's password. What you need is an app password: 16 letters that Google makes for a single program. They only work for sending from Anaquel, your real password never reaches the server, and you can delete them at any time without touching anything else.",
+  gmailSteps: [
+    "Turn on 2-Step Verification in your Google account, if it is off. Without it, the option does not show up.",
+    "Open {link}, type a name such as “Anaquel” and press Create.",
+    "Copy the 16 letters, without spaces, into SMTP_PASSWORD. Google shows them only once: if you lose them, delete that password and make another.",
+  ],
+  gmailCare:
+    "That password gives access to the account's mail, so keep it only in the server's .env and don't share it. The calmest option is a Gmail account just for sending books, approved as a sender in Amazon.",
+  gmailOther:
+    "Using another mail provider? Look in its help for the SMTP details (the server and the port, nearly always 587) and whether it asks for an app password: most do.",
+  unauthorized: "This library needs its user name and password.",
+  tooManyAttempts: "Too many wrong passwords. Wait 15 minutes and try again.",
   kindleReadyFor: "Sends to: {names}.",
   back: "Back to the bookcase",
   version: "Anaquel {version}",

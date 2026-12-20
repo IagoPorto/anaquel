@@ -29,7 +29,7 @@ Astro.response.headers.set("Vary", "Accept-Language");
 <Base lang={t.lang}>
   <header class="cornice">
     <h1>Anaquel</h1>
-    <p class="count"><span id="count">{books.length}</span> {books.length === 1 ? t.book : t.books}</p>
+    <p class="count"><span id="count">{books.length}</span> <span id="count-word">{books.length === 1 ? t.book : t.books}</span></p>
     <div class="tools" role="search">
       <input id="search" type="search" placeholder={t.search} aria-label={t.search} autocomplete="off" />
       <select id="sort" aria-label={t.sort} autocomplete="off">

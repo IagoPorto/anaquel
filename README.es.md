@@ -122,7 +122,7 @@ Anaquel está pensado para la red de casa o una VPN como Tailscale. Para ponerlo
 2. Copia la dirección de tu Kindle en `KINDLE_EMAILS`.
 3. Añade tu dirección de `SMTP_FROM` a los remitentes aprobados en esa misma página. Amazon descarta sin avisar todo lo demás.
 
-Con Gmail, usa `smtp.gmail.com`, el puerto `587` y una [contraseña de aplicación](https://myaccount.google.com/apppasswords). Amazon acepta hasta 50 MB por correo.
+Con Gmail, usa `smtp.gmail.com`, el puerto `587` y una [contraseña de aplicación](https://myaccount.google.com/apppasswords): 16 letras que Google crea para un solo programa, porque no deja que otros programas envíen con la contraseña de tu cuenta. Necesita la verificación en dos pasos, solo sirve para enviar y puedes borrarla cuando quieras. Aun así abre el correo de la cuenta, así que guárdala solo en `.env`; lo más tranquilo es una cuenta de Gmail solo para enviar libros. La página de ayuda lo explica paso a paso. Amazon acepta hasta 50 MB por correo.
 
 ## Desarrollo
 

@@ -44,6 +44,7 @@ function arrange() {
   visible.sort((a, b) => orders[sort.value]!(a.data, b.data));
   shelves.replaceChildren(...visible.map((s) => s.el));
   $("count").textContent = String(visible.length);
+  $("count-word").textContent = visible.length === 1 ? t.book : t.books;
   $("no-match").hidden = visible.length > 0 || slots.length === 0;
 }
 
