@@ -66,6 +66,8 @@ const en = {
   guide: "Full guide, Kindle setup included",
   foot: "Anaquel is Spanish for a single shelf in a bookcase.",
   by: "Made by {author}. MIT licence.",
+  licenses: "Licences",
+  trademark: "Kindle is a trademark of Amazon. Anaquel is not affiliated with Amazon.",
 };
 
 export type Copy = typeof en;
@@ -138,6 +140,8 @@ const es: Copy = {
   guide: "Guía completa, con la configuración del Kindle",
   foot: "Un anaquel es cada uno de los estantes de una librería.",
   by: "Hecho por {author}. Licencia MIT.",
+  licenses: "Licencias",
+  trademark: "Kindle es una marca de Amazon. Anaquel no está afiliado a Amazon.",
 };
 
 export const copy = { en, es };

@@ -50,4 +50,7 @@ curl -s --max-time 60 -X POST -H 'Content-Type: application/octet-stream' --data
 rm -rf "$bad"
 [ "$(curl -fs "$base/" | grep -o 'class="slot"' | wc -l)" -eq 41 ]
 [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/octet-stream' --data-binary x "$base/api/books?from=html")" = 415 ]
+# Licences: the fonts' OFL is served, and the image carries its NOTICE.
+curl -fs "$base/licenses.txt" | grep -q "SIL OPEN FONT LICENSE"
+docker exec "$name" test -s /usr/share/doc/anaquel/NOTICE
 echo "Smoke test passed"

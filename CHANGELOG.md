@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Legal
+
+- The app and the landing page serve `/licenses.txt`, with the typefaces' SIL Open Font License and copyright notices, which the trimmed font files no longer carry, and Anaquel's MIT licence.
+- The Docker image carries a `NOTICE` (`/usr/share/doc/anaquel/NOTICE`) that lists the software it includes, calibre's GPL v3 among it, and where each one's source is. Its licence label no longer says only MIT.
+- A note that Kindle is a trademark of Amazon and Anaquel is not affiliated, on the landing page, the help page and in the README, which also says that Anaquel does not remove DRM.
+- `SECURITY.md` and `CONTRIBUTING.md`.
+
 ### Security
 
 - DOCX and ODT uploads that point at files outside the document are refused. calibre copied such files into the converted book, so anyone who could upload could read files on the server, the passwords in its environment included.

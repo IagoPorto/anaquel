@@ -269,7 +269,8 @@ const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c
 
     <footer>
       <p>{t.foot}</p>
-      <p>{byBefore}<a href={authorUrl}>{author}</a>{byAfter}</p>
+      <p>{byBefore}<a href={authorUrl}>{author}</a>{byAfter} <a href="/licenses.txt">{t.licenses}</a></p>
+      <p class="trademark">{t.trademark}</p>
     </footer>
     <script>
       import "../scripts/landing";

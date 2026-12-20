@@ -167,6 +167,12 @@ Anaquel es una capa fina sobre software libre que hace buena parte del trabajo:
 
 calibre no forma parte del código de Anaquel ni se enlaza con él: Anaquel ejecuta `ebook-convert` como un programa aparte, si está instalado. La imagen Docker lo instala desde el paquete `calibre` de Debian, así que la imagen también contiene software GPL v3. Su código está en [github.com/kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) y en Debian.
 
+La imagen Docker contiene calibre, paquetes de Debian y los paquetes de npm, cada uno con su licencia; [NOTICE](NOTICE) dice dónde está el código fuente de cada uno, y la imagen lo lleva en `/usr/share/doc/anaquel/NOTICE`. Las licencias de las tipografías se sirven en `/licenses.txt`, en la app y en la web.
+
 ## Licencia
 
-El código de Anaquel es [MIT](LICENSE). calibre y los demás proyectos de arriba mantienen sus licencias. Añade solo libros que tengas derecho a guardar.
+El código de Anaquel es [MIT](LICENSE). calibre y los demás proyectos de arriba mantienen sus licencias. Añade solo libros que tengas derecho a guardar: Anaquel no quita DRM.
+
+Kindle es una marca de Amazon.com, Inc. o sus filiales. Anaquel no está afiliado a Amazon ni cuenta con su respaldo.
+
+Para colaborar, mira [CONTRIBUTING.md](CONTRIBUTING.md); para avisar de un problema de seguridad, [SECURITY.md](SECURITY.md).
