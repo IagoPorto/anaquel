@@ -71,17 +71,20 @@ form.addEventListener("submit", (event) => event.preventDefault());
 
 // --- Copy the commands ----------------------------------------------------
 
-const copy = $<HTMLButtonElement>("copy");
-const label = copy.textContent;
-copy.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText($("commands").textContent!);
-    copy.textContent = copy.dataset.copied!;
-    setTimeout(() => (copy.textContent = label), 2000);
-  } catch {
-    getSelection()?.selectAllChildren($("commands"));
-  }
-});
+for (const terminal of document.querySelectorAll<HTMLElement>(".terminal")) {
+  const copy = terminal.querySelector<HTMLButtonElement>(".copy")!;
+  const code = terminal.querySelector("code")!;
+  const label = copy.textContent;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent!);
+      copy.textContent = copy.dataset.copied!;
+      setTimeout(() => (copy.textContent = label), 2000);
+    } catch {
+      getSelection()?.selectAllChildren(code);
+    }
+  });
+}
 
 // --- The open book: opens when it comes into view, and on demand ---
 

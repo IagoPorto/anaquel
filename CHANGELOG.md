@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+- The landing page and the README explain how to run Anaquel on your own Windows, Mac or Linux computer with Docker Desktop, not only on a server.
+
 ### Fixed
 
+- Phones and tablets: bigger touch targets for the format buttons, the help page's back link and the landing's page slider; the book's close button has its own disc so it no longer blends into the header behind it; the install commands wrap on narrow screens.
 - The book count says "1 book", not "1 books", when a search leaves a single book.
 - The password prompt's cancel page and the too-many-attempts page are in Spanish or English, following the browser.
 - The help page explains Gmail app passwords step by step: why Google asks for one, how to make it and how to keep it safe.
