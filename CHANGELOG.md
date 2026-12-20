@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The landing page is published to GitHub Pages at anaquel.iagoporto.com by a new workflow, and the README opens with an animation of the bookcase and a link to it.
 - The help page and the README explain how to install Anaquel as an app on a computer, iPhone or Android, why that needs https, and how to get it with Tailscale. Chrome and Edge show an Install button right on the help page.
 - The landing page and the README explain how to run Anaquel on your own Windows, Mac or Linux computer with Docker Desktop, not only on a server.
 
