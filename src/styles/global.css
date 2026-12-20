@@ -511,6 +511,66 @@ label.add {
   margin-bottom: 0.4rem;
 }
 
+/* --- Not found: a shelf with a gap --- */
+
+.missing {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.6rem;
+  padding: 2rem 1rem 3rem;
+}
+
+.missing-shelf {
+  flex-wrap: nowrap;
+  justify-content: center;
+  width: min(100%, 36rem);
+  min-height: var(--row);
+}
+
+/* Where the missing book stood: a faint outline in the dust. */
+.gap::before {
+  content: "";
+  position: absolute;
+  inset: auto 3px var(--board) 3px;
+  height: calc(var(--h) * var(--u));
+  border: 1px dashed #ffffff2e;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(#0000, #ffffff0a);
+}
+
+.missing-text {
+  max-width: 28rem;
+  text-align: center;
+  color: var(--cream);
+}
+
+.missing-text .missing-code {
+  font: 400 3.4rem/1 "Young Serif", serif;
+  color: var(--brass);
+}
+
+.missing-text h2 {
+  margin: 0.4rem 0 0.5rem;
+  font: 400 1.6rem/1.2 "Young Serif", serif;
+}
+
+.missing-text p {
+  color: #cfdccb;
+}
+
+.missing .action.primary {
+  margin-top: 1.3rem;
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--text);
+}
+
+.missing .action.primary:hover {
+  background: #fff;
+}
+
 /* --- The open book --- */
 
 .reader {

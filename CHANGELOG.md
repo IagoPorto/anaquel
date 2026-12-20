@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pages that do not exist get their own 404, in the app and on the landing page: a shelf with a gap where a book should be, and its neighbour leaning into it. The app answers in the browser's language; the landing page picks Spanish for addresses under `/es/` or a Spanish browser. API routes still answer with JSON.
+
 ### Security
 
 - The library measures and reads each epub through one open file, so a book that grows between the size check and the read can no longer slip past the size limit. Uploads are checked the same way.

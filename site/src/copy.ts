@@ -7,6 +7,9 @@ const en = {
   headline: "Your epubs, on a real bookcase.",
   intro:
     "Anaquel is a library for your home server, or just your computer. Every book has a spine: point at one and it slides off the shelf to show you its cover.",
+  notFoundTitle: "A book is missing here",
+  notFoundText: "The page you are looking for is not on this shelf. The address may be wrong, or it has moved.",
+  notFoundBack: "Back to Anaquel",
   install: "Install it",
   github: "See it on GitHub",
   hint: "Go on, take one out.",
@@ -89,6 +92,9 @@ const es: Copy = {
   headline: "Tus epubs, en una estantería de verdad.",
   intro:
     "Anaquel es una biblioteca para tu servidor de casa, o para tu propio ordenador. Cada libro tiene su lomo: señala uno y saldrá del estante para enseñarte la portada.",
+  notFoundTitle: "Aquí falta un libro",
+  notFoundText: "La página que buscas no está en esta estantería. Puede que la dirección esté mal o que se haya movido.",
+  notFoundBack: "Volver a Anaquel",
   install: "Instalar",
   github: "Ver en GitHub",
   hint: "Venga, saca uno.",

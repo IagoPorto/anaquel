@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Missing from "../components/Missing.astro";
+import { strings } from "../lib/i18n";
+
+const t = strings(Astro.request.headers.get("accept-language"));
+
+Astro.response.headers.set("Cache-Control", "private, no-cache");
+Astro.response.headers.set("Vary", "Accept-Language");
+---
+
+<Base lang={t.lang}>
+  <header class="cornice">
+    <h1><a href="/">Anaquel</a></h1>
+    <a class="back" href="/">← {t.back}</a>
+  </header>
+
+  <main class="bookcase">
+    <Missing title={t.notFoundTitle} text={t.notFoundText} back={t.back} href="/" />
+  </main>
+</Base>

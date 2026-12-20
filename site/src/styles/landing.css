@@ -542,3 +542,9 @@ footer .trademark {
     scroll-behavior: auto;
   }
 }
+
+/* --- Not found --- */
+
+.landing .not-found {
+  min-height: calc(100svh - 4rem);
+}
