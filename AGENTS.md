@@ -9,6 +9,7 @@ A self-hosted library for epubs that looks like a real bookcase. The bookcase is
 - **Astro + TypeScript (strict)**, server-rendered with `@astrojs/node`. No UI framework.
 - **No database.** The epub files are the source of truth; `DATA_DIR` only holds a rebuildable index and converted files.
 - `src/lib/design.ts` invents each binding from a seed (title + author). Changing it changes every book on every install, so do it on purpose.
+- [`STABILITY.md`](STABILITY.md) is what every 1.x release promises: books, bindings, settings, Docker tags and addresses. A change that breaks it needs a major version. The pinned bindings in `design.test.ts` are part of it: never update their values to make a test pass.
 - `src/lib/epub.ts` reads metadata, `library.ts` scans and stores, `convert.ts` runs calibre, `kindle.ts` sends mail.
 
 - `site/` is the static landing page. It imports `Volume.astro`, `design.ts` and `global.css` from the app, so check both when you touch those. `site/src/scripts/landing.ts` redraws the markup of `Volume.astro` in the browser: keep them in step.

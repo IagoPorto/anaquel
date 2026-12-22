@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { designBook, PALETTES } from "./design";
 
@@ -57,4 +58,44 @@ describe("designBook", () => {
 it.each(PALETTES)("palette $name is readable", ({ cloth, ink }) => {
   const [light, dark] = [luminance(cloth), luminance(ink)].sort((a, b) => b - a) as [number, number];
   expect((light + 0.05) / (dark + 0.05)).toBeGreaterThanOrEqual(4.5);
+});
+
+/**
+ * STABILITY.md promises that every book keeps its binding in 1.x. If this fails,
+ * the change gives existing books new bindings: that needs a major version, not new values here.
+ * Type sizes are left out on purpose: those may be refined.
+ */
+describe("bindings stay the same across 1.x", () => {
+  const cases = [
+    [
+      { title: "Niebla", authors: ["Miguel de Unamuno"], surname: "Unamuno", language: "es", pages: 220 },
+      { palette: "slate", face: "barlow", spine: "label", cover: "art-below", width: 31, height: 253, upward: true, art: "ac8f2be6e09e7060" },
+    ],
+    [
+      { title: "Walden; or, Life in the Woods", authors: ["Henry David Thoreau"], surname: "Thoreau", language: "en", pages: 380 },
+      { palette: "cream", face: "bodoni", spine: "label", cover: "art-above", width: 40, height: 261, upward: false, art: "9cd8163b9479ab16" },
+    ],
+    [
+      { title: "La Regenta", authors: ["Leopoldo Alas «Clarín»"], surname: "Clarín", language: "es", pages: 900 },
+      { palette: "oxblood", face: "bodoni", spine: "plain", cover: "art-above", width: 68, height: 265, upward: true, art: "bdbcabf8dec814c7" },
+    ],
+    [
+      { title: "戦争と平和", authors: ["Lev Tolstoy"], surname: "Tolstoy", language: "ja", pages: 1400 },
+      { palette: "slate", face: "barlow", spine: "bands", cover: "art-above", width: 68, height: 219, upward: false, art: "3388633a3e8d014f" },
+    ],
+  ] as const;
+
+  it.each(cases)("$title", (input, expected) => {
+    const d = designBook({ ...input, authors: [...input.authors] });
+    expect({
+      palette: d.palette.name,
+      face: d.face,
+      spine: d.spine,
+      cover: d.cover,
+      width: d.width,
+      height: d.height,
+      upward: d.upward,
+      art: createHash("sha256").update(JSON.stringify(d.art)).digest("hex").slice(0, 16),
+    }).toEqual(expected);
+  });
 });

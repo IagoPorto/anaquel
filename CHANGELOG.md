@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [STABILITY.md](STABILITY.md) says what every 1.x release keeps: your files, each book's binding, the settings, the Docker image's tags and folders, and the addresses `/`, `/help` and `/healthz`. It also says what may change at any time, such as `/api/*` and `DATA_DIR`. A test pins the bindings of a few books, so a change that would give existing books new bindings fails.
+- The Docker image also gets a major-version tag (`1` from 1.0.0 on), to stay on 1.x without pinning a minor version.
+- Anaquel needs Node 24 or later without Docker, as the README already said and CI tests. `package.json` asked for 22.12.
 - Take a book off the shelf from the open book: the first press says where it goes, the second takes it off and the gap closes up. The file is not deleted but moved to a hidden `.trash` folder in the library, under the same subfolder, so moving it back puts it back on the shelf. Its conversions are deleted. A read-only library folder gets a clear message instead. The README no longer says Anaquel never touches your files: it never edits them, and never deletes a book.
 - The landing page's sample of the open book shows the new link, and `llms.txt` explains where books taken off the shelf go.
 - Pages that do not exist get their own 404, in the app and on the landing page: a shelf with a gap where a book should be, and its neighbour leaning into it. The app answers in the browser's language; the landing page picks Spanish for addresses under `/es/` or a Spanish browser. API routes still answer with JSON.

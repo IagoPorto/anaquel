@@ -61,7 +61,7 @@ cd anaquel
 
 El instalador te pregunta dónde están tus epubs, qué puerto usar, una contraseña opcional y, si quieres, los datos de tu Kindle. Después construye y arranca Anaquel y te dice su dirección. La primera vez tarda unos minutos, porque la imagen incluye [calibre](https://calibre-ebook.com) para las conversiones.
 
-Para actualizar, `git pull` y otra vez `./install.sh`. Tus ajustes se quedan en `.env`.
+Para actualizar, `git pull` y otra vez `./install.sh`. Tus ajustes se quedan en `.env`. Dentro de la 1.x, actualizar nunca te pide nada más: [STABILITY.md](STABILITY.md) (en inglés) dice qué se mantiene, desde tus archivos hasta la encuadernación de cada libro.
 
 ### En tu propio ordenador
 

@@ -61,7 +61,7 @@ cd anaquel
 
 The installer asks where your epubs are, which port to use, an optional password and, if you like, your Kindle details. Then it builds and starts Anaquel and prints its address. The first build takes a few minutes, because the image includes [calibre](https://calibre-ebook.com) for the conversions.
 
-To update, run `git pull` and `./install.sh` again. It keeps your settings in `.env`.
+To update, run `git pull` and `./install.sh` again. It keeps your settings in `.env`. Within 1.x an update never asks anything else of you: [STABILITY.md](STABILITY.md) lists what stays the same, from your files to every book's binding.
 
 ### On your own computer
 
@@ -173,13 +173,14 @@ npm run dev     # http://localhost:4321
 
 ### Releasing
 
-1. In a PR, set `version` in `package.json` and rename `## Unreleased` in `CHANGELOG.md` to `## X.Y.Z (date)`, with a fresh `## Unreleased` above it. Merge it.
-2. Tag `main` and push the tag:
+1. Check the change against [STABILITY.md](STABILITY.md): anything that breaks it needs a new major version.
+2. In a PR, set `version` in `package.json` and rename `## Unreleased` in `CHANGELOG.md` to `## X.Y.Z (date)`, with a fresh `## Unreleased` above it. Merge it.
+3. Tag `main` and push the tag:
    ```bash
    git tag -a vX.Y.Z -m "Anaquel X.Y.Z" && git push origin vX.Y.Z
    ```
 
-The tag publishes the image to `ghcr.io/iagoporto/anaquel` as `X.Y.Z`, `X.Y` and `latest`, for amd64 and arm64, and creates the GitHub release with that version's notes from the changelog. The help page shows which version is running.
+The tag publishes the image to `ghcr.io/iagoporto/anaquel` as `X.Y.Z`, `X.Y`, `X` and `latest`, for amd64 and arm64, and creates the GitHub release with that version's notes from the changelog. The help page shows which version is running.
 
 ### Landing page
 

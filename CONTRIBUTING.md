@@ -28,6 +28,7 @@ npm run check && npm test && npm run build && npm run site:build
 - UI text goes in `src/lib/i18n.ts`, in Spanish and English.
 - Update `README.md` and `CHANGELOG.md` (under `Unreleased`) in the same pull request.
 - Ask in the issue before adding a dependency.
+- Keep to [STABILITY.md](STABILITY.md): what it promises for 1.x does not change outside a major version.
 
 ## Licence
 
