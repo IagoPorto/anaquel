@@ -192,6 +192,7 @@ const ld = JSON.stringify(structuredData(t, Astro.site!)).replace(/</g, "\\u003c
                 </div>
                 <p class="off">{app.byCalibre}</p>
                 <p class="page-note">{app.otherSources.replace("{formats}", sourceList)}</p>
+                <span class="remove">{app.remove}</span>
                 <span class="fleuron" aria-hidden="true">❦</span>
               </div>
             </div>
