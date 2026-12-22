@@ -19,13 +19,13 @@
     "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
-    "@astrojs/node": "^11.2.0",
+    "@astrojs/node": "^11.2.1",
     "@fontsource-variable/alegreya": "^5.3.1",
     "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "fast-xml-parser": "^5.12.1",
     "fflate": "^0.8.4",
     "nodemailer": "^10.6.7"
