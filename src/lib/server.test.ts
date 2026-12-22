@@ -97,6 +97,46 @@ describe("library", () => {
     await fs.rm(dir, { recursive: true });
     expect(await lib.listBooks()).toHaveLength(2);
   });
+
+  it("takes books off the shelf into .trash, keeping their folder, and never replaces one there", async () => {
+    const dir = path.join(root, "books", "Unamuno");
+    await fs.mkdir(dir);
+    await fs.writeFile(path.join(dir, "Niebla.epub"), epub);
+    const conversions = path.join(root, "data", "converted");
+    await fs.mkdir(conversions, { recursive: true });
+
+    for (const expected of ["Niebla.epub", "Niebla (2).epub"]) {
+      const book = (await lib.listBooks()).find((b) => b.file === path.join("Unamuno", "Niebla.epub"))!;
+      await fs.writeFile(path.join(conversions, `${book.id}-1.pdf`), "pdf");
+      await fs.writeFile(path.join(conversions, `other-1.pdf`), "pdf");
+
+      expect(await lib.removeBook(book)).toBe(path.join(".trash", "Unamuno", expected));
+      expect(await fs.readFile(path.join(root, "books", ".trash", "Unamuno", expected))).toEqual(Buffer.from(epub));
+      await expect(fs.access(path.join(dir, "Niebla.epub"))).rejects.toThrow();
+      expect(await fs.readdir(conversions)).toEqual(["other-1.pdf"]);
+      expect(await lib.listBooks()).toHaveLength(2);
+      await fs.writeFile(path.join(dir, "Niebla.epub"), epub);
+    }
+
+    const book = (await lib.listBooks()).find((b) => b.file === path.join("Unamuno", "Niebla.epub"))!;
+    await fs.rm(path.join(dir, "Niebla.epub"));
+    await expect(lib.removeBook(book)).rejects.toThrow("not-found");
+    expect(await fs.readdir(path.join(root, "books", ".trash", "Unamuno"))).toHaveLength(2);
+    await fs.rm(dir, { recursive: true });
+  });
+
+  it("says so when the library folder is read-only", async () => {
+    if (process.getuid?.() === 0) return; // root writes anywhere
+    const books = path.join(root, "books");
+    const book = (await lib.listBooks())[0]!;
+    await fs.chmod(books, 0o555);
+    try {
+      await expect(lib.removeBook(book)).rejects.toThrow("read-only");
+    } finally {
+      await fs.chmod(books, 0o755);
+    }
+    expect(await lib.listBooks()).toHaveLength(2);
+  });
 });
 
 it("mails the epub to the Kindle", async () => {

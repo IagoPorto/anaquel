@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Take a book off the shelf from the open book: the first press says where it goes, the second takes it off and the gap closes up. The file is not deleted but moved to a hidden `.trash` folder in the library, under the same subfolder, so moving it back puts it back on the shelf. Its conversions are deleted. A read-only library folder gets a clear message instead. The README no longer says Anaquel never touches your files: it never edits them, and never deletes a book.
 - Pages that do not exist get their own 404, in the app and on the landing page: a shelf with a gap where a book should be, and its neighbour leaning into it. The app answers in the browser's language; the landing page picks Spanish for addresses under `/es/` or a Spanish browser. API routes still answer with JSON.
 
 ### Security

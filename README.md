@@ -43,10 +43,11 @@ A self-hosted library where every book has a spine. Hover over one and it slides
 - **Downloads** the epub, or converts it to AZW3, MOBI, PDF, DOCX or TXT. [calibre](https://calibre-ebook.com) does every conversion: Anaquel runs its `ebook-convert`, and the Docker image comes with it.
 - **Sends to Kindle** by email, to as many Kindles as you set up.
 - **Takes new books** by drag and drop, or straight from the folder. PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT and TXT files are converted to epub on the way in, by calibre too.
+- **Takes books off the shelf** from the open book, after asking twice. The file is not deleted: it moves to a hidden `.trash` folder inside the library, keeping its subfolder, and you get it back by moving it out again.
 - **Searches and sorts** by author, title, date added or colour.
 - **Speaks** Spanish and English, following your browser.
 
-There is no database: the folder of epubs is the library. Anaquel never changes, renames or deletes your files.
+There is no database: the folder of epubs is the library. Anaquel never edits or renames your files, and never deletes a book: taking one off the shelf moves it to `.trash`, which you empty yourself when you want.
 
 ## Run it
 
@@ -137,6 +138,7 @@ Anaquel is made for a home network or a VPN such as Tailscale. To put it on the 
 - **Set a password** unless you trust everyone on your network. After 10 wrong passwords, an address waits 15 minutes.
 - Anaquel only answers to the names above, so a website you visit cannot reach it through your browser by pointing its own domain at your server (DNS rebinding). Any other name gets *421* until you add it to `ANAQUEL_HOSTS`.
 - DOCX and ODT files that point at files outside themselves, such as an image linked from the server's disk, are refused instead of converted, because calibre would copy those files into the book. Save the document with its images embedded.
+- Anyone who can open the library can take books off the shelf, so the password matters here too. Nothing is lost: they wait in `.trash`. If the library folder is read-only, Anaquel says so and leaves the book where it is.
 - calibre runs without the server's passwords in its environment, a few conversions at most wait their turn, and converting only starts from the book's page, never from a link.
 
 Found a security problem? Please report it privately through GitHub's *Report a vulnerability*, not in an issue.

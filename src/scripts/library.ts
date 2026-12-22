@@ -96,6 +96,7 @@ shelves.addEventListener("click", (event) => {
   );
   $("detail-description").scrollTop = 0;
   $<HTMLAnchorElement>("download").href = `/api/books/${data.id}/download`;
+  disarm();
   say("");
 
   tome.classList.remove("open");
@@ -169,6 +170,68 @@ for (const button of dialog.querySelectorAll<HTMLButtonElement>("[data-kindle]")
     }),
   );
 }
+
+// --- Taking a book off the shelf -----------------------------------------
+
+const remove = $<HTMLButtonElement>("remove");
+
+/** The first press only asks; the second takes the book off. */
+function disarm() {
+  delete remove.dataset.armed;
+  remove.textContent = t.remove;
+}
+
+remove.addEventListener("click", async () => {
+  if (!current) return;
+  if (!("armed" in remove.dataset)) {
+    remove.dataset.armed = "";
+    remove.textContent = t.removeConfirm;
+    say(t.removeWhere);
+    return;
+  }
+  const book = current;
+  remove.disabled = true;
+  remove.ariaBusy = "true";
+  say(t.removing, "busy");
+  let error = "";
+  try {
+    const response = await fetch(`/api/books/${book.id}`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    // Already gone counts as done.
+    if (!response.ok && response.status !== 404) {
+      const data = await response.json().catch(() => ({}));
+      error = data.error === "read-only" ? t.removeReadOnly : t.removeFailed;
+    }
+  } catch {
+    error = t.offline;
+  }
+  remove.disabled = false;
+  remove.ariaBusy = null;
+  disarm();
+  if (error) {
+    if (current === book) say(error, "error");
+    return;
+  }
+  if (current === book) {
+    say("");
+    shut();
+  }
+  // Once the cover is shut, the gap closes up.
+  setTimeout(() => {
+    const i = slots.findIndex((s) => s.data === book);
+    if (i === -1) return;
+    const [slot] = slots.splice(i, 1);
+    bySlot.delete(slot!.el);
+    slot!.el.remove();
+    // The empty bookcase is drawn by the server.
+    if (!slots.length) return location.reload();
+    if (document.startViewTransition && !still()) document.startViewTransition(arrange);
+    else arrange();
+  }, still() ? 0 : 800);
+});
 
 // --- Uploads --------------------------------------------------------------
 

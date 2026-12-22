@@ -15,5 +15,5 @@ Only the latest release gets security fixes. To update, run `git pull` and `./in
 ## What Anaquel expects
 
 - It is made for a home network or a VPN. On the internet, set `ANAQUEL_PASSWORD` and use an HTTPS reverse proxy.
-- Anyone who can use the library can read, download and add books. The password is the only access control.
+- Anyone who can use the library can read, download and add books, and take them off the shelf (they move to the library's `.trash` folder, not away). The password is the only access control.
 - calibre, which Anaquel runs for conversions, has its own security history; keep the Docker image up to date.
