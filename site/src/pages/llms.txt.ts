@@ -17,6 +17,7 @@ Key facts:
 - Install: clone the repository and run \`./install.sh\`. It needs Docker, asks for the books folder, port (4321 by default), an optional password and Kindle details, then starts Anaquel. Running it again updates it and keeps the settings.
 - Formats out: AZW3, MOBI, PDF, DOCX, TXT. Formats in: EPUB, and PDF, MOBI, AZW3, FB2, DOCX, ODT or TXT converted to epub.
 - Conversions: done by calibre (GPL v3), which Anaquel runs as a separate program and the Docker image includes. Anaquel's own code is MIT.
+- Taking books off the shelf: the file is never deleted. It moves to a hidden \`.trash\` folder inside the library, and moving it back restores it.
 - Languages: English and Spanish, following the browser.
 - Privacy: no accounts, no tracking, no calls to outside services except the mail server you configure for Kindle.
 

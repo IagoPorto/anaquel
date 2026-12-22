@@ -292,6 +292,12 @@ html {
   margin-top: 0.7rem;
 }
 
+/* Only a sample, not a button to press: it keeps the look without the touch target's height. */
+.demo .remove {
+  min-height: 0;
+  margin-top: 0.8rem;
+}
+
 /* --- Paper --- */
 
 .paper {
