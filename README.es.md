@@ -43,10 +43,11 @@ Un *anaquel* es cada uno de los estantes de una librería. Los libros de estas i
 - **Descarga** el epub, o lo convierte a AZW3, MOBI, PDF, DOCX o TXT. Todas las conversiones las hace [calibre](https://calibre-ebook.com): Anaquel ejecuta su `ebook-convert`, y la imagen Docker ya lo trae.
 - **Envía al Kindle** por correo, a todos los Kindles que configures.
 - **Recibe libros nuevos** arrastrándolos o directamente desde la carpeta. Los PDF, MOBI, AZW3, AZW, FB2, DOCX, ODT y TXT se convierten a epub al entrar, también con calibre.
+- **Quita libros de la estantería** desde el libro abierto, tras preguntar dos veces. El archivo no se borra: pasa a una carpeta oculta `.trash` dentro de la biblioteca, con su subcarpeta, y lo recuperas sacándolo de ahí.
 - **Busca y ordena** por autor, título, fecha en que se añadió o color.
 - **Habla** español e inglés, según tu navegador.
 
-No hay base de datos: la carpeta de epubs es la biblioteca. Anaquel nunca cambia, renombra ni borra tus archivos.
+No hay base de datos: la carpeta de epubs es la biblioteca. Anaquel nunca edita ni renombra tus archivos, y nunca borra un libro: quitarlo de la estantería lo mueve a `.trash`, que vacías tú cuando quieras.
 
 ## Instalarlo
 
@@ -137,6 +138,7 @@ Anaquel está pensado para la red de casa o una VPN como Tailscale. Para ponerlo
 - **Pon una contraseña**, salvo que te fíes de todos los de tu red. Tras 10 contraseñas incorrectas, esa dirección espera 15 minutos.
 - Anaquel solo responde a los nombres de arriba, así que una web que visites no puede llegar a él a través de tu navegador apuntando su dominio a tu servidor (DNS rebinding). Cualquier otro nombre recibe un *421* hasta que lo añadas a `ANAQUEL_HOSTS`.
 - Los DOCX y ODT que apuntan a archivos de fuera, como una imagen enlazada desde el disco del servidor, se rechazan en vez de convertirse, porque calibre copiaría esos archivos dentro del libro. Guarda el documento con las imágenes incrustadas.
+- Quien pueda abrir la biblioteca puede quitar libros, así que también por esto conviene la contraseña. No se pierde nada: esperan en `.trash`. Si la carpeta de la biblioteca es de solo lectura, Anaquel lo dice y deja el libro donde está.
 - calibre se ejecuta sin las contraseñas del servidor en su entorno, solo unas pocas conversiones pueden esperar turno, y convertir solo empieza desde la página del libro, nunca desde un enlace.
 
 ¿Has encontrado un problema de seguridad? Avisa en privado con *Report a vulnerability* de GitHub, no en un issue.

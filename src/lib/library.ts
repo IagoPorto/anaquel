@@ -228,3 +228,61 @@ export async function addBook(
     await fs.rm(work, { recursive: true, force: true });
   }
 }
+
+/** Hidden, so a scan never lists what is in it. Inside the library, so moving a book there is a rename. */
+export const TRASH = ".trash";
+
+export class RemoveError extends Error {
+  constructor(public code: "not-found" | "read-only") {
+    super(code);
+  }
+}
+
+/**
+ * Takes a book off the shelf by moving its file into the library's `.trash` folder,
+ * under the same relative path, so it can be put back by moving it out again.
+ * Nothing is deleted except the conversions Anaquel made of it.
+ * Returns where the file went, relative to the library folder.
+ */
+export async function removeBook(book: Book): Promise<string> {
+  const from = bookPath(book);
+  const dir = path.join(TRASH, path.dirname(book.file));
+  const base = path.basename(book.file).replace(/\.epub$/i, "");
+  try {
+    await fs.mkdir(path.join(config.libraryDir, dir), { recursive: true });
+    for (let n = 1; ; n++) {
+      const target = path.join(dir, n === 1 ? `${base}.epub` : `${base} (${n}).epub`);
+      try {
+        // link() fails if the name is taken, so a book never replaces one already in the trash.
+        await fs.link(from, path.join(config.libraryDir, target));
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "EEXIST") continue;
+        throw error;
+      }
+      try {
+        await fs.unlink(from);
+      } catch (error) {
+        // Still on the shelf: don't leave a second copy in the trash.
+        await fs.unlink(path.join(config.libraryDir, target)).catch(() => {});
+        throw error;
+      }
+      index?.delete(book.file);
+      await clearConversions(book);
+      return target;
+    }
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === "ENOENT") throw new RemoveError("not-found");
+    if (code === "EROFS" || code === "EACCES" || code === "EPERM") throw new RemoveError("read-only");
+    throw error;
+  }
+}
+
+/** Conversions are named after the book's id, so they can go with it. */
+async function clearConversions(book: Book) {
+  const dir = path.join(config.dataDir, "converted");
+  const files = await fs.readdir(dir).catch(() => [] as string[]);
+  await Promise.all(
+    files.filter((f) => f.startsWith(`${book.id}-`)).map((f) => fs.rm(path.join(dir, f), { force: true })),
+  );
+}

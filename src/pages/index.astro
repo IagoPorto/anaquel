@@ -116,6 +116,7 @@ Astro.response.headers.set("Vary", "Accept-Language");
         )}
         <p class="status" id="status" role="status"></p>
         {sources.length > 0 && <p class="page-note">{t.otherSources.replace("{formats}", sourceList)}</p>}
+        <button class="remove" type="button" id="remove">{t.remove}</button>
         <span class="fleuron" aria-hidden="true">❦</span>
       </section>
     </div>

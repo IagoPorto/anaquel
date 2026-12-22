@@ -980,6 +980,33 @@ button:disabled:not([aria-busy]) {
   }
 }
 
+/* Quiet, at the foot of the page: taking a book away is not what the page is for. */
+.remove {
+  align-self: flex-start;
+  min-height: 2.25rem;
+  margin-top: 1rem;
+  padding: 0 0.1rem;
+  border: 0;
+  background: none;
+  color: #5a6357;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.remove:hover,
+.remove[data-armed] {
+  color: #a32a18;
+}
+
+.remove[data-armed] {
+  padding: 0 0.8rem;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
 .status {
   min-height: 1.5rem;
   margin-top: 0.9rem;

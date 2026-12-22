@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     ports:
       - "${ANAQUEL_PORT:-4321}:4321"
-    # Must be able to write to ./library, or uploads will fail.
+    # Must be able to write to ./library, or uploads and taking books off the shelf will fail.
     user: "${PUID:-1000}:${PGID:-1000}"
     volumes:
       - ${LIBRARY_PATH:-./library}:/books
