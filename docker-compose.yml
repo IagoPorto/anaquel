@@ -1,6 +1,6 @@
 services:
   anaquel:
-    image: ghcr.io/iagoporto/anaquel:latest
+    image: ghcr.io/iagoporto/anaquel:1
     build: .
     container_name: anaquel
     restart: unless-stopped
