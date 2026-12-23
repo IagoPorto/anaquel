@@ -63,12 +63,13 @@ test("searches by title or author, ignoring accents and case", async ({ page }) 
 });
 
 test("sorts by title", async ({ page }) => {
-  await page.locator("#sort").selectOption("title");
-  const titles = await slots(page).evaluateAll((els) =>
-    els.map((el) => JSON.parse((el as HTMLElement).dataset.book!).title as string),
-  );
+  const titles = () =>
+    slots(page).evaluateAll((els) => els.map((el) => JSON.parse((el as HTMLElement).dataset.book!).title as string));
   const collator = new Intl.Collator("en", { numeric: true });
-  expect(titles).toEqual([...titles].sort(collator.compare));
+  const sorted = [...(await titles())].sort(collator.compare);
+  await page.locator("#sort").selectOption("title");
+  // The shelf is rearranged inside a view transition, a frame or more later.
+  await expect.poll(titles).toEqual(sorted);
 });
 
 test("opens a book, downloads its epub and closes it", async ({ page }) => {
