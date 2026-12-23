@@ -21,6 +21,7 @@ npm install
 npm run seed         # 40 placeholder books in ./library
 npm run dev
 npm run check && npm test && npm run build && npm run site:build   # all must pass before a task is done
+npm run e2e          # browser tests of the built app, on desktop and phone: run after npm run build
 scripts/smoke.sh <image>                     # checks a Docker image, conversions included
 ./install.sh                                 # what users run on their server: asks, writes .env, starts Docker
 ```

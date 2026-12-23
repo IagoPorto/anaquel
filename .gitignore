@@ -12,3 +12,7 @@ dist/
 *.epub
 *.mobi
 *.azw3
+
+# Browser test output
+/test-results/
+/playwright-report/

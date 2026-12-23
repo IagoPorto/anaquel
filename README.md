@@ -161,7 +161,7 @@ npm run seed    # 40 placeholder classics in ./library
 npm run dev     # http://localhost:4321
 ```
 
-`npm run check`, `npm test` and `npm run build` must pass. Conversions work once calibre is installed (see above). Until then their buttons are greyed out.
+`npm run check`, `npm test` and `npm run build` must pass, and so must `npm run e2e`: browser tests that run the build against a fresh set of placeholder books, on a desktop and a phone screen, to check the bookcase, search, the open book, downloads and taking a book off the shelf. The first time, install their browser with `npx playwright install chromium`. Conversions work once calibre is installed (see above). Until then their buttons are greyed out.
 
 | Path | What's there |
 |---|---|
@@ -169,6 +169,7 @@ npm run dev     # http://localhost:4321
 | `src/lib/epub.ts`, `library.ts` | Read epubs and keep the index |
 | `src/lib/convert.ts`, `kindle.ts` | calibre and email |
 | `src/components/Volume.astro`, `src/styles/global.css` | The 3D books and the bookcase |
+| `e2e/` | The browser tests |
 | `site/` | The landing page |
 
 ### Releasing

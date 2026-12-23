@@ -19,7 +19,10 @@ Before opening a pull request, these must pass:
 
 ```bash
 npm run check && npm test && npm run build && npm run site:build
+npm run e2e     # browser tests, on the build from the line above
 ```
+
+The browser tests use Playwright. The first time, install its browser with `npx playwright install chromium`.
 
 [AGENTS.md](AGENTS.md) has the project's rules. The most important ones:
 

@@ -13,6 +13,7 @@
     "start": "node ./dist/server/entry.mjs",
     "check": "astro check",
     "test": "vitest run",
+    "e2e": "playwright test",
     "site:dev": "astro dev --root site",
     "site:build": "astro build --root site",
     "seed": "node scripts/seed.mjs",
@@ -32,6 +33,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.12",
     "@types/nodemailer": "^8.0.2",
     "typescript": "^6.0.3",
