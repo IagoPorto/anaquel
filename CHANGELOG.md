@@ -11,6 +11,7 @@
 
 ### Security
 
+- `package.json` overrides svgo's `css-select` to ^7 and `css-what` to ^8, which bring `domutils` 4.1.2. That clears a high-severity `domutils` advisory ([GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) and related ones) and the moderate `css-what` ones, all reached through Astro's svgo. Anaquel never loads svgo (it is only used with Astro's `svgoOptimizer`), so none of them could be reached, but CI's audit failed on them. Drop the override once svgo depends on `css-select` 7 itself.
 - The library measures and reads each epub through one open file, so a book that grows between the size check and the read can no longer slip past the size limit. Uploads are checked the same way.
 - Epub descriptions lose their HTML tags until none is left, so nested tags cannot leave a `<script>` behind. The text was never rendered as HTML, so this was not exploitable.
 - The password comparison hashes with HMAC and a random key per start instead of plain SHA-256. Nothing is stored: the hash only gives both sides the same length for a constant-time comparison, and the 10-attempt lockout is what stops guessing.
