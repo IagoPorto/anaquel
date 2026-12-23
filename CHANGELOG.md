@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Browser tests (`npm run e2e`, with Playwright) run the built app against placeholder books on a desktop and a phone screen: the bookcase, search, sorting, the open book, downloading, taking a book off the shelf, Spanish and the 404 page. CI runs them on every pull request.
 - [STABILITY.md](STABILITY.md) says what every 1.x release keeps: your files, each book's binding, the settings, the Docker image's tags and folders, and the addresses `/`, `/help` and `/healthz`. It also says what may change at any time, such as `/api/*` and `DATA_DIR`. A test pins the bindings of a few books, so a change that would give existing books new bindings fails.
 - The Docker image also gets a major-version tag (`1` from 1.0.0 on), to stay on 1.x without pinning a minor version.
 - Anaquel needs Node 24 or later without Docker, as the README already said and CI tests. `package.json` asked for 22.12.

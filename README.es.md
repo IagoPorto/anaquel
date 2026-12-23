@@ -161,7 +161,7 @@ npm run seed    # 40 clásicos de prueba en ./library
 npm run dev     # http://localhost:4321
 ```
 
-`npm run check`, `npm test` y `npm run build` tienen que pasar. Las conversiones funcionan cuando calibre está instalado (mira arriba). Hasta entonces, sus botones salen en gris.
+`npm run check`, `npm test` y `npm run build` tienen que pasar, y también `npm run e2e`: tests en navegador que arrancan la build con libros de prueba recién creados, en pantalla de ordenador y de móvil, y comprueban la estantería, la búsqueda, el libro abierto, las descargas y quitar un libro. La primera vez, instala su navegador con `npx playwright install chromium`. Las conversiones funcionan cuando calibre está instalado (mira arriba). Hasta entonces, sus botones salen en gris.
 
 | Ruta | Qué hay |
 |---|---|
@@ -169,6 +169,7 @@ npm run dev     # http://localhost:4321
 | `src/lib/epub.ts`, `library.ts` | Leen los epubs y guardan el índice |
 | `src/lib/convert.ts`, `kindle.ts` | calibre y el correo |
 | `src/components/Volume.astro`, `src/styles/global.css` | Los libros en 3D y la estantería |
+| `e2e/` | Los tests en navegador |
 | `site/` | La web de presentación |
 
 Las secciones de publicar versiones, la web de presentación y los iconos están en el [README en inglés](README.md#releasing).
